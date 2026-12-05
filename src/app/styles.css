@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; background: #fafafa; }
+.entete { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #9b2d1f; color: #fff; flex-wrap: wrap; gap: 8px; }
+.entete a { color: #fff; text-decoration: none; margin-left: 16px; }
+.logo { font-size: 20px; margin-left: 0 !important; }
+main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+form, .carte { background: #fff; border: 1px solid #eee; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+label { display: block; margin: 8px 0 4px; font-weight: 600; }
+input, select { padding: 8px; width: 100%; max-width: 360px; border: 1px solid #ccc; border-radius: 4px; }
+button { margin-top: 12px; margin-right: 8px; padding: 8px 16px; background: #d34817; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+button:disabled { background: #bbb; }
+.erreur { color: #b00020; }
+.ok { color: #2e6b2e; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border-bottom: 1px solid #eee; padding: 6px 8px; text-align: left; }
+th { background: #f7e9e7; }
+.ligne { display: flex; gap: 16px; flex-wrap: wrap; }
+.ligne > div { flex: 1; min-width: 160px; }

@@ -1,0 +1,17 @@
+# BendSkin Go — application + MongoDB. Démarrage : docker compose up --build
+services:
+  mongo:
+    image: mongo:7.0
+    ports: ["27017:27017"]
+    volumes: [donnees:/data/db]
+  app:
+    build: .
+    depends_on: [mongo]
+    ports: ["3000:3000"]
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      TEST_MODE: "1"
+      JWT_SECRET: "changez-moi-secret-de-developpement-32-caracteres-min"
+      PASSERELLE_TIMEOUT_MS: "5000"
+volumes:
+  donnees:

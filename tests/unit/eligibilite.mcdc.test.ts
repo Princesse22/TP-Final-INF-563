@@ -1,5 +1,5 @@
 /**
- * Lot 3 — Éligibilité d'un chauffeur (F4 attribution, EF-ATT-01) : MC/DC + valeurs limites.
+ * Lot 3 — Éligibilité et choix d'un chauffeur (F4 attribution, EF-ATT-01 et 02) : MC/DC, limites, choix.
  * Auteur : André (G03). Référence unique : cahier des charges v1.0, § 1.2 et § 2.4.
  * Conception : docs/lot3/notes-lot3-andre.md, étape 3.
  *
@@ -20,12 +20,15 @@
  * volontairement pas testé : son verdict dépendrait de l'arrondi (limite de la campagne).
  */
 import { describe, expect, test } from 'vitest';
-import { estEligible } from '@/domain/regles';
+import { choisirChauffeur, estEligible } from '@/domain/regles';
 import type { Chauffeur } from '@/domain/modeles';
 
 const DEPART = { lat: 4.0511, lon: 9.7679 };      // position de Paul Ngô (données de démonstration)
 const LON = DEPART.lon;                            // même méridien pour tous les chauffeurs
+const A_500_M = { lat: 4.055596608029593, lon: LON };
 const A_1000_M = { lat: 4.060093216059188, lon: LON };
+const A_1001_M = { lat: 4.060102209275247, lon: LON };
+const A_2000_M = { lat: 4.069086432118374, lon: LON };
 const A_2999_M = { lat: 4.078070654961502, lon: LON };
 const A_3001_M = { lat: 4.078088641393621, lon: LON };
 const A_5000_M = { lat: 4.0960660802959366, lon: LON };
@@ -95,4 +98,45 @@ describe('EF-ATT-01 — nouveau chauffeur sans aucune note', () => {
   lancer([
     { id: 'S1', modif: { notes: [], nbCourses: 0 }, attendu: true, verifie: 'comme Hervé N\'Diaye : aucune note, 0 course' },
   ], '$id éligible=$attendu ($verifie)');
+});
+
+// ───────────── EF-ATT-02 : choix du chauffeur ─────────────
+// g : choisirChauffeur(liste, depart). RA : identifiant du chauffeur choisi, ou « aucun ».
+// Oracle : égalité de l'identifiant (Tol = 0). Pour « aucun », le CdC ne fixe le comportement
+// qu'à l'API (409) : on accepte null ou undefined (`?? null`) pour ne pas créer de faux positif.
+// Égalité de distance : chauffeurs au MÊME point ⇒ distances strictement identiques.
+describe('EF-ATT-02 — le plus proche des éligibles, puis le plus petit identifiant', () => {
+  const choix = (liste: Chauffeur[]) => choisirChauffeur(liste, DEPART)?.id ?? null;
+
+  test.each([
+    { id: 'C1', liste: () => [chauffeur({ id: 'chf-a' })], attendu: 'chf-a', verifie: 'un seul éligible' },
+    { id: 'C2', liste: () => [
+        chauffeur({ id: 'chf-a', position: A_2000_M }),
+        chauffeur({ id: 'chf-b', position: A_1000_M }),
+        chauffeur({ id: 'chf-c', position: A_500_M }),
+      ], attendu: 'chf-c', verifie: 'le plus proche est le dernier de la liste' },
+    { id: 'C3', liste: () => [
+        chauffeur({ id: 'chf-a', position: A_500_M, suspendu: true }),
+        chauffeur({ id: 'chf-b', position: A_1000_M }),
+      ], attendu: 'chf-b', verifie: 'le plus proche est suspendu, donc écarté' },
+    { id: 'C4', liste: () => [
+        chauffeur({ id: 'chf-b', position: A_1000_M }),
+        chauffeur({ id: 'chf-a', position: A_1000_M }),
+      ], attendu: 'chf-a', verifie: 'même point : plus petit identifiant' },
+    { id: 'C5', liste: () => [
+        chauffeur({ id: 'chf-9', position: A_1000_M }),
+        chauffeur({ id: 'chf-10', position: A_1000_M }),
+      ], attendu: 'chf-10', verifie: 'ordre lexicographique : "chf-10" < "chf-9"' },
+    { id: 'C6', liste: () => [
+        chauffeur({ id: 'chf-a', position: A_1001_M }),
+        chauffeur({ id: 'chf-b', position: A_1000_M }),
+      ], attendu: 'chf-b', verifie: '1 m d\'écart : la distance prime sur l\'identifiant' },
+    { id: 'C7', liste: () => [
+        chauffeur({ id: 'chf-a', suspendu: true }),
+        chauffeur({ id: 'chf-b', disponible: false }),
+      ], attendu: null, verifie: 'aucun éligible' },
+    { id: 'C8', liste: () => [], attendu: null, verifie: 'liste vide' },
+  ])('$id choisi : $attendu ($verifie)', ({ liste, attendu }) => {
+    expect(choix(liste())).toBe(attendu);
+  });
 });

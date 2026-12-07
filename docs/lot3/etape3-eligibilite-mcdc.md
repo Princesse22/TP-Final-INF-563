@@ -1,9 +1,10 @@
-# Lot 3 — Étape 3 : éligibilité d'un chauffeur (F4 attribution, EF-ATT-01), MC/DC
+# Lot 3 — Étape 3 : éligibilité et choix d'un chauffeur (F4 attribution, EF-ATT-01 et 02)
 
 Auteur : André (G03). Suite de `docs/lot3/notes-lot3-andre.md` (étapes 1 et 2). Un fichier par
 étape pour que chaque pull request reste indépendante et sans conflit.
 
-Fichier de test : `tests/unit/eligibilite.mcdc.test.ts` — 13 cas, tous conformes sur G03.
+Fichier de test : `tests/unit/eligibilite.mcdc.test.ts` — 21 cas (13 pour EF-ATT-01, 8 pour
+EF-ATT-02), tous conformes sur G03.
 
 ## 1. Exigence et décision
 
@@ -110,8 +111,54 @@ Erreurs injectées une à une dans la référence (aperçu de Stryker, J5) :
 (§ 5). Ce n'est pas un mutant équivalent au sens strict, mais il est indistinguable avec des
 distances calculées en flottants : à justifier ainsi dans l'analyse Stryker.
 
-## 8. Reste à faire pour F4
+## 8. Choix du chauffeur (EF-ATT-02)
 
-- EF-ATT-02 (`choisirChauffeur`) : le plus proche des éligibles ; à égalité, le plus petit
-  identifiant (ordre lexicographique).
-- EF-ATT-03 et 04 (409, état ACCEPTEE, chauffeur indisponible, date d'acceptation) : tests d'API.
+> Le chauffeur choisi est l'éligible le plus proche du départ ; à distance égale, celui dont
+> l'identifiant est le plus petit (ordre lexicographique).
+
+Système sous test : `choisirChauffeur(liste, depart)`. Oracle : égalité de l'identifiant choisi,
+Tol = 0. Pour « aucun chauffeur », le CdC ne fixe le comportement qu'à l'API (409, EF-ATT-03) :
+l'oracle accepte `null` ou `undefined` pour ne pas créer de faux positif.
+
+La règle combine trois idées (filtrer, trier par distance, départager par identifiant) ; chaque
+cas vise une erreur typique.
+
+| Cas | Situation | Attendu | Erreur visée |
+|---|---|---|---|
+| C1 | un seul éligible | lui | nominal |
+| C2 | éligibles à 2 000, 1 000, 500 m ; le plus proche en dernier | 500 m | prendre le premier de la liste |
+| C3 | le plus proche (500 m) suspendu ; un éligible à 1 000 m | 1 000 m | oublier le filtre d'éligibilité |
+| C4 | `chf-b` puis `chf-a` au même point | `chf-a` | pas de départage |
+| C5 | `chf-9` et `chf-10` au même point | `chf-10` | ordre numérique au lieu de lexicographique |
+| C6 | `chf-a` à 1 001 m, `chf-b` à 1 000 m | `chf-b` | distances arrondies (départage à tort) |
+| C7 | aucun éligible | aucun | renvoyer quelqu'un quand même |
+| C8 | liste vide | aucun | plantage |
+
+Égalité de distance : les deux chauffeurs sont au même point, donc les distances sont
+strictement identiques (aucun arrondi en jeu). Positions supplémentaires sur le méridien :
+500 m (4.055596608029593), 1 001 m (4.060102209275247), 2 000 m (4.069086432118374).
+
+C5 est le cas piège : en ordre lexicographique, `"chf-10"` < `"chf-9"` car `'1'` < `'9'`.
+
+Résultats : G03 8 / 8 PASS (EF-ATT-02 conforme) ; référence 8 / 8 PASS.
+
+Mutation à la main sur la référence :
+
+| Mutant | Résultat | Tué par |
+|---|---|---|
+| premier de la liste (pas de tri) | tué | C2, C4, C5, C6 |
+| éligibilité ignorée | tué | C3, C7 |
+| pas de départage | tué | C4, C5 |
+| départage numérique | tué | C5 |
+| identifiant le plus grand | tué | C4, C5 |
+| distances arrondies au km | tué | C6 |
+| le plus loin | tué | C2, C6 |
+| plantage sur liste vide | tué | C7, C8 |
+| aucun éligible : renvoie le premier | tué | C7 |
+
+9 / 9 tués.
+
+## 9. Reste à faire pour F4
+
+- EF-ATT-03 et 04 (409, course qui reste DEMANDEE, état ACCEPTEE, chauffeur indisponible, date
+  d'acceptation) : tests d'API sur `POST /api/courses/:id/attribuer`.

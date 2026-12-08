@@ -27,6 +27,7 @@
  *   npx playwright test --grep "ANO-"          anomalies seulement (job séparé, lot 10)
  */
 import { defineConfig, devices } from '@playwright/test';
+import { T0 } from './tests/e2e/outils/donnees';
 
 const PORT = 3100;
 const URL_SERVEUR_E2E = `http://127.0.0.1:${PORT}`;
@@ -36,9 +37,6 @@ if (!process.env.BASE_URL && nodeMajeur !== 22 && process.env.TEST_WORKER_INDEX 
   console.warn(`[e2e] Node ${process.versions.node} : le serveur de test est compilé par « next build », qui exige Node 22 `
     + '(README, CI). Passez à Node 22, ou visez un serveur déjà lancé avec BASE_URL=http://….');
 }
-
-/** Instant de référence : 23/11/2026 à 10 h 00, heure de Douala (UTC+1), tarif de jour ; le même T0 que les tests d'API du lot 4. */
-const T0 = '2026-11-23T09:00:00Z';
 
 export default defineConfig({
   testDir: 'tests/e2e',

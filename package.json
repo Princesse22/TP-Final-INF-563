@@ -15,6 +15,8 @@
     "test:couverture": "vitest run --coverage",
     "test:mutation": "stryker run",
     "test:e2e": "playwright test",
+    "test:e2e:conforme": "playwright test --grep-invert \"ANO-\"",
+    "test:e2e:ano": "playwright test --grep \"ANO-\"",
     "demo:reset": "node scripts/reset-demo.mjs"
   },
   "dependencies": {

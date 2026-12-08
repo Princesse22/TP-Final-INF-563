@@ -1,0 +1,52 @@
+=== profil-statistiques-g03.cpuprofile : 36175 échantillons sur 44,75 s, intervalle médian 1,19 ms
+périodes d'activité (au moins 10 ms de JavaScript ou de ramasse-miettes sur 100 ms ; séparées par plus de 2 s) :
+  1 : de 0,01 à 0,36 s, soit 0,35 s, dont 345 ms d'activité
+  2 : de 8,38 à 9,04 s, soit 0,66 s, dont 54 ms d'activité
+  3 : de 15,82 à 15,99 s, soit 0,17 s, dont 125 ms d'activité
+  4 : de 22,91 à 22,94 s, soit 0,03 s, dont 29 ms d'activité
+  5 : de 26,03 à 34,54 s, soit 8,52 s, dont 5 317 ms d'activité : la plus longue, analysée ci-dessous
+activité hors des périodes (échantillons isolés) : 40 ms
+
+répartition des 8,52 s de la période analysée :
+    2 865 ms   33,6 %  attente (idle)
+    2 415 ms   28,4 %  pilote MongoDB (mongodb, bson)
+    1 127 ms   13,2 %  fonctions natives de V8
+    1 052 ms   12,3 %  Node (node:)
+      334 ms    3,9 %  V8 hors JavaScript (program)
+      320 ms    3,8 %  ramasse-miettes
+      300 ms    3,5 %  application compilée par Next.js (.next/server)
+      104 ms    1,2 %  Next.js
+
+fonctions les plus coûteuses en temps propre (Self Time) :
+    2 865 ms   33,6 %  (idle)
+      785 ms    9,2 %  writeBuffer (native)
+      426 ms    5,0 %  deserializeObject bson.cjs:3072:27
+      334 ms    3,9 %  (program)
+      320 ms    3,8 %  (garbage collector)
+      260 ms    3,0 %  runMicrotasks (native)
+      236 ms    2,8 %  promiseInitHook async_hooks:328:25
+      222 ms    2,6 %  sansId 238.js:1:15609
+      132 ms    1,5 %  _propagate async_hooks:64:13
+       81 ms    0,9 %  getElement document.js:57:15
+       77 ms    0,9 %  toUTF8 bson.cjs:276:11
+       64 ms    0,8 %  resolveOptions utils.js:444:24
+       63 ms    0,7 %  parseToElements bson.cjs:4434:25
+       62 ms    0,7 %  serializeInto bson.cjs:3751:23
+       57 ms    0,7 %  Date1 date.js:30:19
+
+fonctions les plus coûteuses en temps inclusif (Total Time), hors (root) :
+    4 735 ms   55,6 %  processTicksAndRejections task_queues:71:35
+    4 614 ms   54,2 %  runMicrotasks (native)
+    1 050 ms   12,3 %  writeCommand connection.js:378:23
+      951 ms   11,2 %  _write writable:453:16
+      951 ms   11,2 %  Writable.write writable:504:36
+      931 ms   10,9 %  writeOrBuffer writable:548:23
+      812 ms    9,5 %  Socket._write node:net:978:35
+      804 ms    9,4 %  Socket._writeGeneric node:net:936:42
+      801 ms    9,4 %  writeGeneric stream_base_commons:146:22
+      786 ms    9,2 %  handleWriteReq stream_base_commons:46:24
+      785 ms    9,2 %  writeBuffer (native)
+      727 ms    8,5 %  shift responses.js:235:10
+      720 ms    8,4 %  next abstract_cursor.js:270:15
+      645 ms    7,6 %  command server.js:135:18
+      639 ms    7,5 %  chauffeur 238.js:1:16095

@@ -3,16 +3,19 @@
 Auteur : Jovanny (G03). Référence unique : cahier des charges v1.0, ENF-PERF-02, EF-ADM-02,
 EF-ADM-03, § 2.4 (F4), § 2.5 (F5), § 2.7 (F7), § 4.1, § 5.
 
-Fichiers — 1 préparation, 2 tests `ANO-` :
+Fichiers — 1 préparation, 1 test conforme, 2 tests `ANO-` :
 - `tests/perf/preparer-courses.k6.js` — S2 : 10 000 courses payées, créées par l'API ;
-- `tests/perf/ANO-ENF-PERF-02-statistiques.k6.js` — S3 : ENF-PERF-02, et contrôles d'EF-ADM-02 ;
+- `tests/perf/ANO-ENF-PERF-02-statistiques.k6.js` — S3 : ENF-PERF-02 ;
+- `tests/perf/totaux-statistiques.k6.js` — EF-ADM-02, contrôles tirés de S3 (§ 5) ;
 - `tests/perf/ANO-EF-ADM-03-lectures-statistiques.sh` — S4 : EF-ADM-03 ;
 - `tests/perf/resultats/` :
   - `preparer-courses-g03.txt` et `.json` ;
   - premier passage, sous les noms d'avant l'étiquette : `statistiques-g03.txt` et `.json`,
     `lectures-statistiques-g03-1-course.txt`, `lectures-statistiques-g03-10001-courses.txt` ;
-  - second passage : `ANO-ENF-PERF-02-statistiques-g03.txt` et `.json`,
-    `ANO-EF-ADM-03-lectures-statistiques-g03-10001-courses.txt`.
+  - second passage : `ANO-EF-ADM-03-lectures-statistiques-g03-10001-courses.txt`. Celui de S3 est
+    dans l'historique (commit `1f396ac`) ;
+  - troisième passage : `ANO-ENF-PERF-02-statistiques-g03.txt` et `.json`,
+    `totaux-statistiques-g03.txt` et `.json`.
 
 Conception : [étape 0](etape0-conception.md), § 5 et § 7. Outillage : [étape 1](etape1-outillage.md).
 
@@ -27,16 +30,17 @@ L'application tourne sur MongoDB (étape 1), sans autre client.
 | 17 h 38 | arrêt complet (`down`), puis redémarrage | 10 001 |
 | 17 h 38 à 17 h 40 | S3, puis S4 : premier passage | 10 001 |
 | 17 h 41 à 17 h 43 | étiquettes `ANO-`, puis S3 et S4 : second passage | 10 001 |
+| 17 h 55 à 17 h 57 | contrôles d'EF-ADM-02 déplacés (§ 5) : totaux, puis S3, troisième passage | 10 001 |
 
 La première mesure de S4 précède S2 : la base ne doit contenir que la course de démonstration.
 
 ## 2. Résultats sur G03
 
-| Exigence | Test | Attendu (CdC) | Premier passage | Second passage | Verdict |
-|---|---|---|---|---|---|
-| ENF-PERF-02 | S3, seuil | p95 < 500 ms | **p95 = 2,30 s** | **p95 = 3,69 s** | **ANO-ENF-PERF-02** |
-| EF-ADM-02 | S3, contrôles | totaux exacts | 250 sur 250 | 250 sur 250 | tenue |
-| EF-ADM-03 | S4 | même nombre de lectures qu'avec 1 course payée (2) | **10 002** | **10 002** | **ANO-EF-ADM-03** |
+| Exigence | Test | Attendu (CdC) | Premier passage | Second passage | Troisième passage | Verdict |
+|---|---|---|---|---|---|---|
+| ENF-PERF-02 | S3, seuil | p95 < 500 ms | **p95 = 2,30 s** | **p95 = 3,69 s** | **p95 = 2,44 s** | **ANO-ENF-PERF-02** |
+| EF-ADM-02 | S3, puis `totaux-statistiques.k6.js` | totaux exacts | 250 contrôles sur 250 | 250 sur 250 | 6 sur 6, code de sortie 0 | tenue |
+| EF-ADM-03 | S4 | même nombre de lectures qu'avec 1 course payée (2) | **10 002** | **10 002** | — | **ANO-EF-ADM-03** |
 
 S3, durée des 50 appels :
 
@@ -44,8 +48,9 @@ S3, durée des 50 appels :
 |---|---|---|---|---|---|---|
 | premier | 1,44 s | 1,63 s | 2,11 s | 2,30 s | 2,66 s | 2,87 s |
 | second | 1,53 s | 1,64 s | 2,41 s | 3,69 s | 7,24 s | 7,40 s |
+| troisième | 1,49 s | 1,61 s | 2,18 s | 2,44 s | 3,48 s | 3,87 s |
 
-Aucun échec de requête. k6 se termine avec le code 99 (seuil manqué) aux deux passages.
+Aucun échec de requête. k6 se termine avec le code 99 (seuil manqué) aux trois passages.
 
 S4, lectures pour un seul appel (compteurs `top` de MongoDB) :
 
@@ -96,9 +101,9 @@ c'est ANO-EF-PAI-05, déjà démontré aux lots 4 et 6, que S3 ne recompte pas (
 **ANO-ENF-PERF-02 — les statistiques mettent plus de 1,4 s avec 10 001 courses payées.**
 - Étapes : base MongoDB de 10 001 courses payées (S2) ; l'administrateur appelle
   `GET /api/admin/stats` 50 fois de suite (S3).
-- Attendu : p95 < 500 ms (ENF-PERF-02). Obtenu : p95 de 2,30 s, puis de 3,69 s. Le plus rapide des
-  100 appels a duré 1,44 s : aucun n'atteint l'objectif.
-- Technique : test de charge k6 avec seuil (séance 12, diapo 289), en deux passages.
+- Attendu : p95 < 500 ms (ENF-PERF-02). Obtenu : p95 de 2,30 s, 3,69 s, puis 2,44 s. Le plus rapide
+  des 150 appels a duré 1,44 s : aucun n'atteint l'objectif.
+- Technique : test de charge k6 avec seuil (séance 12, diapo 289), en trois passages.
 - Cause, mesurée par S4 : chaque appel fait 10 001 lectures de chauffeurs, une par course payée.
   Ordre de grandeur, pas une mesure : 1,63 s de médiane pour 10 002 lectures, soit environ 0,16 ms
   par lecture. Le profil de l'étape 5 dira quelle part du temps revient à ces lectures, et quelle
@@ -130,16 +135,22 @@ c'est ANO-EF-PAI-05, déjà démontré aux lots 4 et 6, que S3 ne recompte pas (
   qui doivent rester à 0. Aucune commande ni écriture n'a été observée.
 - **Redémarrage ajouté** entre S2 et S3, pour vérifier que les courses restent en base.
 - **Second passage** de S3 et S4 sous leur nom définitif, comme au lot 6.
-- **Les contrôles d'EF-ADM-02 sont dans un fichier `ANO-`**, comme le prévoit la fiche de l'étape
-  0. Le lot 10, qui lance les tests `ANO-` à part, ne les ferait donc tourner qu'avec les anomalies.
-  À décider : les placer dans un script conforme.
+- **Contrôles d'EF-ADM-02 déplacés** (décision du 08/12). La fiche de l'étape 0 les plaçait dans S3,
+  donc dans un fichier `ANO-` : le lot 10, qui lance ces tests à part, ne les aurait fait tourner
+  qu'avec les anomalies.
+  - Ils sont maintenant dans `totaux-statistiques.k6.js`, un test conforme d'un seul appel, dont le
+    seuil exige tous les contrôles réussis. Le lot 10 peut le lancer comme tâche bloquante.
+  - S3 ne garde que le seuil de latence et le statut.
+  - S3 a tourné une troisième fois après ce changement, pour que les résultats versés correspondent
+    au script.
 
 ## 6. Limites
 
 - Les valeurs valent pour cet environnement (étape 0, § 3) : k6, l'application et MongoDB partagent
   la machine virtuelle de Docker.
-- Le p95 de 50 appels dépend des 3 plus lents, d'où l'écart entre les deux passages. Le verdict
-  n'en dépend pas : aucun appel ne descend sous 1,44 s.
+- Le p95 de 50 appels dépend des 3 plus lents, d'où l'écart entre les passages (2,30 ; 3,69 ;
+  2,44 s), quand la médiane reste entre 1,61 et 1,64 s. Le verdict n'en dépend pas : aucun appel ne
+  descend sous 1,44 s.
 - La durée n'est mesurée qu'à 10 001 courses. Les lectures sont mesurées à deux tailles : 2, puis
   10 002, soit 1 + le nombre de courses payées.
 - EF-ADM-02 est vérifiée à environ 5 × 10⁶ FCFA. Au-delà de 2⁵³, les montants seraient hors de
@@ -147,5 +158,5 @@ c'est ANO-EF-PAI-05, déjà démontré aux lots 4 et 6, que S3 ne recompte pas (
 
 ## 7. Durées
 
-S4 : quelques secondes par mesure. S2 : 1 min 59 s. S3 : 1 min 30 s, puis 1 min 45 s. Redémarrage :
-environ 3 s.
+S4 : quelques secondes par mesure. S2 : 1 min 59 s. S3 : 1 min 30 s, 1 min 45 s, puis 1 min 30 s.
+Totaux : 6 s. Redémarrage : environ 3 s.

@@ -5,5 +5,6 @@ export default {
   mutate: ['src/domain/**/*.ts'],
   reporters: ['clear-text', 'html', 'progress'],
   thresholds: { high: 85, low: 70, break: null },
-  vitest: { configFile: 'vitest.config.ts' },
+  // Tests unitaires sans les ANO- (voir vitest.stryker.config.ts) ; objectif du lot 3 : score ≥ 80 %
+  vitest: { configFile: 'vitest.stryker.config.ts' },
 };

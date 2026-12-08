@@ -1,0 +1,14 @@
+S5 (g03) — début le 08/12/2026 à 18:09:18
+instantané « 1 min » demandé à 18:10:18, écrit à 18:10:22
+fin de la charge à 18:39:35 ; code de sortie de k6 : 0
+instantané « après la charge » : le serveur n'a pas répondu en 300 s
+instantané « après la charge » demandé à 18:39:35, écrit à 18:45:06
+--- instantanés
+tests/perf/endurance.sh: line 92: 73456 Terminated: 15          tests/perf/outils/releve-memoire.sh "$R/endurance-$E-memoire.csv" 10
+endurance-g03-1.heapsnapshot : 44 Mo
+endurance-g03-2.heapsnapshot : 0 Mo
+--- critère A3
+médiane de VmRSS entre 5 et 10 min : 280874 kB (26 relevés)
+médiane de VmRSS entre 25 et 30 min : 370700 kB (15 relevés)
+rapport : 1.320 (limite : 1,10)
+ENF-PERF-03 : croissance de plus de 10 %, critère A3 non tenu

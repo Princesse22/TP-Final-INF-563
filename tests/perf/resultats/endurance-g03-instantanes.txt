@@ -1,0 +1,34 @@
+=== endurance-g03-1.heapsnapshot : 44,6 Mo sur le disque, lu et analysé en 1,5 s
+nœuds : 521 246, dont 521 231 atteignables ; liens : 2 020 428
+taille des objets atteignables (total de DevTools) : 61,9 Mo
+cache des estimations (propriété « entrees » d'un objet e) :
+  entrées : 11 888 (clés : 11 888 chaînes concaténées, 0 chaînes simples ; valeurs : 11 888)
+  taille retenue : 6,3 Mo, soit 10,2 % du total, environ 531 octets par entrée
+les 3 plus grandes des 3 313 Map, en entrées : 11 888 (le cache) ; 1 432 ; 545
+
+=== endurance-g03-2.heapsnapshot : 231,6 Mo sur le disque, lu et analysé en 6,3 s
+nœuds : 3 324 475, dont 3 324 460 atteignables ; liens : 9 639 832
+taille des objets atteignables (total de DevTools) : 158,9 Mo
+cache des estimations (propriété « entrees » d'un objet e) :
+  entrées : 195 461 (clés : 195 454 chaînes concaténées, 7 chaînes simples ; valeurs : 195 461)
+  taille retenue : 104,4 Mo, soit 65,7 % du total, environ 534 octets par entrée
+les 3 plus grandes des 217 Map, en entrées : 195 461 (le cache) ; 1 432 ; 545
+
+=== endurance-g03-2.heapsnapshot par rapport à endurance-g03-1.heapsnapshot
+taille des objets atteignables : 61,9 Mo → 158,9 Mo (+97,0 Mo)
+entrées du cache : 11 888 → 195 461 (+183 573)
+taille retenue par le cache : 6,3 Mo → 104,4 Mo (+98,1 Mo), soit 101,1 % de la croissance
+classes qui ont le plus grossi (vue Comparison de DevTools, colonnes # Delta et Size Delta) :
+  classe                                  Δ nombre      Δ taille
+  (concatenated string)                 +1 613 143      +51,6 Mo
+  Object                                  +547 563      +24,8 Mo
+  (string)                                +473 982      +11,7 Mo
+  (array)                                   -3 275       +6,3 Mo
+  (number)                                +183 531       +2,9 Mo
+  (compiled code)                           +1 117       +0,2 Mo
+  HTTPParser                                    +1       +0,0 Mo
+  (symbol)                                       0        0,0 Mo
+  Float64Array                                   0        0,0 Mo
+  global                                         0        0,0 Mo
+  Uint8Array                                     0        0,0 Mo
+  process                                        0        0,0 Mo

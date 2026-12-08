@@ -1,0 +1,5 @@
+S4 — un appel à GET /api/admin/stats (statut 200), le 08/12/2026 à 17:35:23
+courses payées en base : 1
+  chauffeurs : find 1, getMore 0, commandes 0, écritures 0
+  courses : find 1, getMore 0, commandes 0, écritures 0
+lectures : 2

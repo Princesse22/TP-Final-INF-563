@@ -1,0 +1,188 @@
+{
+    "metrics": {
+        "http_req_receiving": {
+            "avg": 0.0367940000666577,
+            "min": 0.009833,
+            "med": 0.02225,
+            "max": 31.762125,
+            "p(90)": 0.0554163,
+            "p(95)": 0.080625
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "http_reqs": {
+            "rate": 518.5515071805391,
+            "count": 60008
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 1.7799135158312258,
+            "min": 0.033543,
+            "med": 1.154666,
+            "max": 275.17525,
+            "p(90)": 3.2554958000000003,
+            "p(95)": 3.86694395
+        },
+        "http_req_sending": {
+            "max": 10.811917,
+            "p(90)": 0.011458,
+            "p(95)": 0.015,
+            "avg": 0.0070324506732433595,
+            "min": 0.001959,
+            "med": 0.004583
+        },
+        "http_req_waiting": {
+            "avg": 1.7360870650913103,
+            "min": 0,
+            "med": 1.117625,
+            "max": 274.514,
+            "p(90)": 3.2149286000000004,
+            "p(95)": 3.7970955999999996
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 60008,
+            "value": 0
+        },
+        "vus_max": {
+            "min": 1,
+            "max": 1,
+            "value": 1
+        },
+        "http_req_duration": {
+            "med": 1.154666,
+            "max": 275.17525,
+            "p(90)": 3.2554958000000003,
+            "p(95)": 3.86694395,
+            "avg": 1.7799135158312258,
+            "min": 0.033543
+        },
+        "iterations": {
+            "count": 10000,
+            "rate": 86.41372936617437
+        },
+        "http_req_tls_handshaking": {
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0
+        },
+        "data_sent": {
+            "count": 25352055,
+            "rate": 219076.56196463676
+        },
+        "data_received": {
+            "rate": 473411.33405446133,
+            "count": 54784273
+        },
+        "iteration_duration": {
+            "med": 9.232771,
+            "max": 483.965542,
+            "p(90)": 14.856674700000001,
+            "p(95)": 20.858570549999992,
+            "avg": 11.500765195000069,
+            "min": 5.703958
+        },
+        "http_req_blocked": {
+            "p(90)": 0.002375,
+            "p(95)": 0.004416,
+            "avg": 0.002280638964804544,
+            "min": 0.000541,
+            "med": 0.001292,
+            "max": 8.330791
+        },
+        "http_req_connecting": {
+            "avg": 0.00009114063124916679,
+            "min": 0,
+            "med": 0,
+            "max": 5.099292,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "checks": {
+            "passes": 60001,
+            "fails": 0,
+            "thresholds": {
+                "rate==1": false
+            },
+            "value": 1
+        }
+    },
+    "setup_data": {
+        "admin": "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiYWRtaW4iLCJub20iOiJBZG1pbmlzdHJhdGV1ciIsInN1YiI6ImFkbWluLTEiLCJpYXQiOjE3OTY3NDc3MzV9.wKviSTRZy1JnMJyoXoJaH5tsf6Co2l7YRBfwbP4doeA",
+        "aicha": "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoicGFzc2FnZXIiLCJub20iOiJBw69jaGEgTWJhcmdhIiwic3ViIjoicGFzLTEiLCJpYXQiOjE3OTY3NDc3MzV9.SQsCB8D2Id83ynLdJoh5-xMG83X3kUgpguJdD0xKhzY",
+        "briceTchoumi": "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiY2hhdWZmZXVyIiwibm9tIjoiQnJpY2UgVGNob3VtaSIsInN1YiI6ImNoZi00IiwiaWF0IjoxNzk2NzQ3NzM1fQ.mE6JtSY0RvLmtne90joucjzCeU3T1JkWgy9E43b4UOY",
+        "jeanPaul": "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoicGFzc2FnZXIiLCJub20iOiJKZWFuLVBhdWwgRXNzb21iYSIsInN1YiI6InBhcy0yIiwiaWF0IjoxNzk2NzQ3NzM1fQ.DccRekV26oKJ1AX7Tk1Ds1wA5gSKHlP5SkMsPQOovzw",
+        "paulNgo": "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiY2hhdWZmZXVyIiwibm9tIjoiUGF1bCBOZ8O0Iiwic3ViIjoiY2hmLTEiLCJpYXQiOjE3OTY3NDc3MzV9.-MlW0hA4AyvUbTA1M5q7szxTgTEYCvYs_9cbILtGTJ8"
+    },
+    "root_group": {
+        "checks": {
+            "créer : 201, DEMANDEE": {
+                "fails": 0,
+                "name": "créer : 201, DEMANDEE",
+                "path": "::créer : 201, DEMANDEE",
+                "id": "8ad78441918d54c97f1db9991f775b6f",
+                "passes": 10000
+            },
+            "attribuer : 200, ACCEPTEE, chauffeur du point de départ": {
+                "id": "143c406afc1a95640fc8766a30b797d7",
+                "passes": 10000,
+                "fails": 0,
+                "name": "attribuer : 200, ACCEPTEE, chauffeur du point de départ",
+                "path": "::attribuer : 200, ACCEPTEE, chauffeur du point de départ"
+            },
+            "arriver : 200, ARRIVEE": {
+                "passes": 10000,
+                "fails": 0,
+                "name": "arriver : 200, ARRIVEE",
+                "path": "::arriver : 200, ARRIVEE",
+                "id": "66e14881a10b91db48ec318a01a76406"
+            },
+            "démarrer : 200, EN_COURS": {
+                "passes": 10000,
+                "fails": 0,
+                "name": "démarrer : 200, EN_COURS",
+                "path": "::démarrer : 200, EN_COURS",
+                "id": "af9dfbd83f3a26fdb34884f4a8e02abe"
+            },
+            "terminer : 200, TERMINEE, 2 400 m, 525 FCFA": {
+                "passes": 10000,
+                "fails": 0,
+                "name": "terminer : 200, TERMINEE, 2 400 m, 525 FCFA",
+                "path": "::terminer : 200, TERMINEE, 2 400 m, 525 FCFA",
+                "id": "8d0b8851da3f0ca9b36e555a8e95597a"
+            },
+            "payer par MTN : 200, PAYEE": {
+                "name": "payer par MTN : 200, PAYEE",
+                "path": "::payer par MTN : 200, PAYEE",
+                "id": "1bc93fd332307c2ece64af4178a106fb",
+                "passes": 10000,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "teardown": {
+                "name": "teardown",
+                "path": "::teardown",
+                "id": "a8a9942382e8ffe2e56ef29e664b8229",
+                "groups": {},
+                "checks": {
+                    "à la fin : 10 001 courses payées": {
+                        "id": "7af07d1ad2a6530d4b1718b7a38a613c",
+                        "passes": 1,
+                        "fails": 0,
+                        "name": "à la fin : 10 001 courses payées",
+                        "path": "::teardown::à la fin : 10 001 courses payées"
+                    }
+                }
+            }
+        }
+    }
+}

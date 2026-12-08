@@ -1,0 +1,44 @@
+ Container bendskin-lot7-k6-run-82797bf6d606 Creating 
+ Container bendskin-lot7-k6-run-82797bf6d606 Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:ANO-ENF-PERF-02}
+    ✗ 'p(95)<500' p(95)=3.69s
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 300     2.947238/s
+    checks_succeeded...: 100.00% 300 out of 300
+    checks_failed......: 0.00%   0 out of 300
+
+    ✓ statut 200
+    ✓ EF-ADM-02 : nbCourses = 10 001
+    ✓ EF-ADM-02 : chiffreAffaires = 5 250 600
+    ✓ EF-ADM-02 : commissions = somme des commissions enregistrées
+    ✓ EF-ADM-02 : Paul Ngô (chf-1), 5001 courses et ses revenus nets
+    ✓ EF-ADM-02 : Brice Tchoumi (chf-4), 5000 courses et ses revenus nets
+
+    HTTP
+    http_req_duration................: avg=1.94s min=331.85ms med=1.63s max=7.4s  p(90)=2.32s p(95)=3.68s p(99)=7.23s
+      { expected_response:true }.....: avg=1.94s min=331.85ms med=1.63s max=7.4s  p(90)=2.32s p(95)=3.68s p(99)=7.23s
+      { scenario:ANO-ENF-PERF-02 }...: avg=2s    min=1.53s    med=1.64s max=7.4s  p(90)=2.41s p(95)=3.69s p(99)=7.24s
+    http_req_failed..................: 0.00%  0 out of 52
+    http_reqs........................: 52     0.510855/s
+
+    EXECUTION
+    iteration_duration...............: avg=2.01s min=1.52s    med=1.64s max=7.42s p(90)=2.42s p(95)=3.7s  p(99)=7.27s
+    iterations.......................: 50     0.491206/s
+    vus..............................: 1      min=0       max=1
+    vus_max..........................: 1      min=1       max=1
+
+    NETWORK
+    data_received....................: 5.8 MB 57 kB/s
+    data_sent........................: 17 kB  170 B/s
+
+
+
+time="2026-12-08T16:43:27Z" level=error msg="thresholds on metrics 'http_req_duration{scenario:ANO-ENF-PERF-02}' have been crossed"
+

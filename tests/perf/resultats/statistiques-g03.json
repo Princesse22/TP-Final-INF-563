@@ -1,0 +1,194 @@
+{
+    "metrics": {
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0
+        },
+        "http_req_waiting": {
+            "min": 128.951042,
+            "med": 1627.9542505,
+            "max": 2872.926835,
+            "p(90)": 2086.4805052,
+            "p(95)": 2286.0153531999995,
+            "p(99)": 2651.9579875,
+            "avg": 1676.5884911923074
+        },
+        "data_sent": {
+            "count": 17286,
+            "rate": 197.66229102861294
+        },
+        "http_req_failed": {
+            "fails": 52,
+            "passes": 0,
+            "value": 0
+        },
+        "http_req_duration{scenario:statistiques}": {
+            "med": 1631.5660425,
+            "max": 2875.724335,
+            "p(90)": 2113.7952466,
+            "p(95)": 2302.4989509999996,
+            "p(99)": 2662.56333009,
+            "avg": 1731.2272049199998,
+            "min": 1446.852375,
+            "thresholds": {
+                "p(95)<500": true
+            }
+        },
+        "data_received": {
+            "rate": 66618.03526944111,
+            "count": 5825893
+        },
+        "iterations": {
+            "rate": 0.5717409783310567,
+            "count": 50
+        },
+        "iteration_duration": {
+            "med": 1633.4520425,
+            "max": 2879.537085,
+            "p(90)": 2127.9906971,
+            "p(95)": 2303.4760903999995,
+            "p(99)": 2665.95437384,
+            "avg": 1732.9567782799998,
+            "min": 1448.336626
+        },
+        "http_req_connecting": {
+            "p(99)": 0.4970711699999999,
+            "avg": 0.019206711538461537,
+            "min": 0,
+            "med": 0,
+            "max": 0.614541,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "vus_max": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(99)": 2653.8628809099996,
+            "avg": 1677.7579342115382,
+            "min": 129.488708,
+            "med": 1628.833376,
+            "max": 2875.724335,
+            "p(90)": 2088.4067549,
+            "p(95)": 2286.6205509999995
+        },
+        "http_reqs": {
+            "rate": 0.594610617464299,
+            "count": 52
+        },
+        "checks": {
+            "passes": 300,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_duration": {
+            "med": 1628.833376,
+            "max": 2875.724335,
+            "p(90)": 2088.4067549,
+            "p(95)": 2286.6205509999995,
+            "p(99)": 2653.8628809099996,
+            "avg": 1677.7579342115382,
+            "min": 129.488708
+        },
+        "http_req_receiving": {
+            "p(99)": 13.91620366999999,
+            "avg": 1.1133205192307694,
+            "min": 0.18875,
+            "med": 0.517187,
+            "max": 25.584791,
+            "p(90)": 1.0917417,
+            "p(95)": 1.8449850499999991
+        },
+        "http_req_blocked": {
+            "avg": 0.2481354615384615,
+            "min": 0.002375,
+            "med": 0.0161045,
+            "max": 11.451542,
+            "p(90)": 0.040925300000000005,
+            "p(95)": 0.04831249999999999,
+            "p(99)": 5.855736829999995
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "http_req_sending": {
+            "avg": 0.056122500000000006,
+            "min": 0.014083,
+            "med": 0.041833,
+            "max": 0.488167,
+            "p(90)": 0.09457890000000001,
+            "p(95)": 0.10407864999999998,
+            "p(99)": 0.2959602399999998
+        }
+    },
+    "setup_data": {
+        "jeton": "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiYWRtaW4iLCJub20iOiJBZG1pbmlzdHJhdGV1ciIsInN1YiI6ImFkbWluLTEiLCJpYXQiOjE3OTY3NDc5MTB9.-w24gfTbJLgyraZOyVqgWFN72RAHDc7iC7BKfBimQfQ",
+        "sommes": {
+            "chiffreAffaires": 5250600,
+            "commissions": 780090,
+            "revenusNets": {
+                "chf-1": 2235510,
+                "chf-4": 2235000
+            }
+        }
+    },
+    "root_group": {
+        "groups": {},
+        "checks": {
+            "statut 200": {
+                "path": "::statut 200",
+                "id": "72a2d3cf05252833c816076b42592b95",
+                "passes": 50,
+                "fails": 0,
+                "name": "statut 200"
+            },
+            "EF-ADM-02 : nbCourses = 10 001": {
+                "name": "EF-ADM-02 : nbCourses = 10 001",
+                "path": "::EF-ADM-02 : nbCourses = 10 001",
+                "id": "69afce1f0560d2ad392873dc4df6b388",
+                "passes": 50,
+                "fails": 0
+            },
+            "EF-ADM-02 : chiffreAffaires = 5 250 600": {
+                "name": "EF-ADM-02 : chiffreAffaires = 5 250 600",
+                "path": "::EF-ADM-02 : chiffreAffaires = 5 250 600",
+                "id": "58552bc62027f9a57fe537a0eeebeb17",
+                "passes": 50,
+                "fails": 0
+            },
+            "EF-ADM-02 : commissions = somme des commissions enregistrées": {
+                "path": "::EF-ADM-02 : commissions = somme des commissions enregistrées",
+                "id": "34285a85e362604bbfea2d98269b9416",
+                "passes": 50,
+                "fails": 0,
+                "name": "EF-ADM-02 : commissions = somme des commissions enregistrées"
+            },
+            "EF-ADM-02 : Paul Ngô (chf-1), 5001 courses et ses revenus nets": {
+                "id": "50425904188b0df4173b9c57ed261ec3",
+                "passes": 50,
+                "fails": 0,
+                "name": "EF-ADM-02 : Paul Ngô (chf-1), 5001 courses et ses revenus nets",
+                "path": "::EF-ADM-02 : Paul Ngô (chf-1), 5001 courses et ses revenus nets"
+            },
+            "EF-ADM-02 : Brice Tchoumi (chf-4), 5000 courses et ses revenus nets": {
+                "name": "EF-ADM-02 : Brice Tchoumi (chf-4), 5000 courses et ses revenus nets",
+                "path": "::EF-ADM-02 : Brice Tchoumi (chf-4), 5000 courses et ses revenus nets",
+                "id": "31cec148af5b69b590d3e9a83ceb94fd",
+                "passes": 50,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+}

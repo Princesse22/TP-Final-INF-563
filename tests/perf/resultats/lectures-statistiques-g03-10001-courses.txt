@@ -1,0 +1,6 @@
+S4 — un appel à GET /api/admin/stats (statut 200), le 08/12/2026 à 17:40:05
+courses payées en base : 10001
+  chauffeurs : find 10001, getMore 0, commandes 0, écritures 0
+  courses : find 1, getMore 10, commandes 0, écritures 0
+lectures : 10002
+référence : 2 lectures — différent : EF-ADM-03 n'est pas tenue

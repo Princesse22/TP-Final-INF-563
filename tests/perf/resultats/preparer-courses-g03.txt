@@ -1,0 +1,56 @@
+ Container bendskin-lot7-k6-run-f2a9ff80f050 Creating 
+ Container bendskin-lot7-k6-run-f2a9ff80f050 Created 
+time="2026-12-08T16:35:51Z" level=info msg="1000 courses payées" source=console
+time="2026-12-08T16:36:01Z" level=info msg="2000 courses payées" source=console
+time="2026-12-08T16:36:04Z" level=warning msg="The test has generated metrics with 100013 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+time="2026-12-08T16:36:14Z" level=info msg="3000 courses payées" source=console
+time="2026-12-08T16:36:24Z" level=info msg="4000 courses payées" source=console
+time="2026-12-08T16:36:28Z" level=warning msg="The test has generated metrics with 200471 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+time="2026-12-08T16:36:36Z" level=info msg="5000 courses payées" source=console
+time="2026-12-08T16:36:46Z" level=info msg="6000 courses payées" source=console
+time="2026-12-08T16:36:56Z" level=info msg="7000 courses payées" source=console
+time="2026-12-08T16:37:06Z" level=info msg="8000 courses payées" source=console
+time="2026-12-08T16:37:16Z" level=warning msg="The test has generated metrics with 400118 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+time="2026-12-08T16:37:17Z" level=info msg="9000 courses payées" source=console
+time="2026-12-08T16:37:30Z" level=info msg="10000 courses payées" source=console
+time="2026-12-08T16:37:31Z" level=info msg="courses payées en base : 10001" source=console
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 60001   518.491018/s
+    checks_succeeded...: 100.00% 60001 out of 60001
+    checks_failed......: 0.00%   0 out of 60001
+
+    ✓ créer : 201, DEMANDEE
+    ✓ attribuer : 200, ACCEPTEE, chauffeur du point de départ
+    ✓ arriver : 200, ARRIVEE
+    ✓ démarrer : 200, EN_COURS
+    ✓ terminer : 200, TERMINEE, 2 400 m, 525 FCFA
+    ✓ payer par MTN : 200, PAYEE
+    ✓ à la fin : 10 001 courses payées
+
+    HTTP
+    http_req_duration..............: avg=1.77ms min=33.54µs med=1.15ms max=275.17ms p(90)=3.25ms  p(95)=3.86ms 
+      { expected_response:true }...: avg=1.77ms min=33.54µs med=1.15ms max=275.17ms p(90)=3.25ms  p(95)=3.86ms 
+    http_req_failed................: 0.00% 0 out of 60008
+    http_reqs......................: 60008 518.551507/s
+
+    EXECUTION
+    iteration_duration.............: avg=11.5ms min=5.7ms   med=9.23ms max=483.96ms p(90)=14.85ms p(95)=20.85ms
+    iterations.....................: 10000 86.413729/s
+    vus............................: 1     min=1          max=1
+    vus_max........................: 1     min=1          max=1
+
+    NETWORK
+    data_received..................: 55 MB 473 kB/s
+    data_sent......................: 25 MB 219 kB/s
+
+
+

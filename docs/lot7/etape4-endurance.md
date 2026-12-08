@@ -4,29 +4,33 @@ Auteur : Jovanny (G03). Référence unique : cahier des charges v1.0, ENF-PERF-0
 estimations), § 4.1.
 
 Fichiers — 1 test `ANO-`, en deux parties, et 4 outils :
-- `tests/perf/ANO-ENF-PERF-03-endurance.sh` — le test : relevé de la mémoire, charge, instantanés,
-  critère A3 ;
+- `tests/perf/ANO-ENF-PERF-03-endurance.sh` — le test : relevé de la mémoire, charge, instantanés
+  facultatifs, critère A3 ;
 - `tests/perf/ANO-ENF-PERF-03-endurance.k6.js` — la charge : 200 estimations par seconde pendant
   30 min ;
 - `tests/perf/outils/` : `releve-memoire.sh` (VmRSS toutes les 10 s), `critere-memoire.sh` (A3),
   `comparer-instantanes.mjs` (comparaison des instantanés) et `fabrique-instantanes.mjs` (sa
   vérification) ;
-- `tests/perf/resultats/`, sous les noms d'avant l'étiquette :
-  - `endurance-g03-bilan.txt` : déroulement et critère A3 ;
-  - `endurance-g03-memoire.csv` : relevés de VmRSS ;
-  - `endurance-g03.txt` et `.json` : résumé de k6 ;
-  - `endurance-g03-instantanes.txt` : comparaison des instantanés ;
-- hors du dépôt, trop lourds : `../lot7-instantanes/endurance-g03-1.heapsnapshot` (à 1 min, 44,6 Mo)
-  et `endurance-g03-2.heapsnapshot` (après la charge, 231,6 Mo).
+- `tests/perf/resultats/` :
+  - premier passage, sous les noms d'avant l'étiquette : `endurance-g03-bilan.txt` (déroulement et
+    critère A3), `endurance-g03-memoire.csv` (relevés de VmRSS), `endurance-g03.txt` et `.json`
+    (résumé de k6), `endurance-g03-instantanes.txt` (comparaison des instantanés) ;
+  - second passage : `ANO-ENF-PERF-03-endurance-g03-bilan.txt`, `-memoire.csv`, `.txt` et `.json`,
+    ainsi que `-machine.csv` (état de la machine hôte toutes les 30 s) ;
+- hors du dépôt, trop lourds, les instantanés du premier passage :
+  `../lot7-instantanes/endurance-g03-1.heapsnapshot` (à 1 min, 44,6 Mo) et
+  `endurance-g03-2.heapsnapshot` (après la charge, 231,6 Mo).
 
 Conception : [étape 0](etape0-conception.md), § 5 (S5) et § 7 (A2, A3). Outillage :
 [étape 1](etape1-outillage.md).
 
-## 1. Déroulement (08/12/2026)
+## 1. Déroulement (08 et 09/12/2026)
 
-L'application tourne en mémoire, MongoDB arrêté, instantanés activés
-(`NODE_OPTIONS=--heapsnapshot-signal=SIGUSR2`), sur un serveur qui vient de démarrer. La limite du tas
-de Node y est de 2 006 Mio : le cache peut grossir 30 min sans arrêter le serveur.
+Les deux passages tournent sur l'application en mémoire, MongoDB arrêté, sur un serveur qui vient
+de démarrer. La limite du tas de Node y est de 2 006 Mio : le cache peut grossir 30 min sans arrêter
+le serveur.
+
+Premier passage, le 08/12, instantanés activés (`NODE_OPTIONS=--heapsnapshot-signal=SIGUSR2`) :
 
 | Heure | Étape |
 |---|---|
@@ -38,34 +42,47 @@ de Node y est de 2 006 Mio : le cache peut grossir 30 min sans arrêter le serve
 | 18 h 50 min 03 s | le serveur répond de nouveau : instantané écrit en 10 min 15 s, puis copié à la main |
 | 18 h 52 | état de la machine relevé (§ 4), puis arrêt complet (`down`) |
 
+Second passage, sans instantané, après la fermeture d'applications sur la machine (§ 4) :
+
+| Heure | Étape |
+|---|---|
+| 08/12, 23 h 47 min 40 s | début : relevé de la mémoire, puis k6 ; état de la machine relevé toutes les 30 s |
+| 09/12, 0 h 17 min 42 s | fin de la charge ; k6 se termine avec le code 0 |
+| 0 h 18 | critère A3, puis arrêt complet (`down`) |
+
 ## 2. Résultats sur G03
 
-| Exigence | Test | Attendu (CdC) | Obtenu | Verdict |
-|---|---|---|---|---|
-| ENF-PERF-03 | critère A3 | médiane de VmRSS entre 25 et 30 min ≤ 1,10 × celle entre 5 et 10 min | **370 700 kB contre 280 874 kB : rapport 1,320** | **ANO-ENF-PERF-03** |
-| § 1.2, cache des estimations | instantanés | 1 000 entrées au plus | **195 461 entrées après la charge** | **ANO-ENF-PERF-03** (même cause) |
+| Exigence | Test | Attendu (CdC) | Premier passage | Second passage | Verdict |
+|---|---|---|---|---|---|
+| ENF-PERF-03 | critère A3 | médiane de VmRSS entre 25 et 30 min ≤ 1,10 × celle entre 5 et 10 min | **370 700 contre 280 874 kB : rapport 1,320** | **534 856 contre 274 130 kB : rapport 1,951** | **ANO-ENF-PERF-03** |
+| § 1.2, cache des estimations | instantanés | 1 000 entrées au plus | **195 461 entrées après la charge** | sans instantané | **ANO-ENF-PERF-03** (même cause) |
 
-VmRSS, médiane par période de 5 min (105 072 kB au premier relevé) :
+VmRSS, médiane par période de 5 min, en kB (nombre de relevés entre parenthèses) :
 
-| Période | 0-5 min | 5-10 | 10-15 | 15-20 | 20-25 | 25-30 |
-|---|---|---|---|---|---|---|
-| Médiane (kB) | 217 592 | **280 874** | 320 216 | 347 968 | 364 976 | **370 700** |
-| Relevés | 30 | 26 | 27 | 27 | 21 | 15 |
+| Passage | Premier relevé | 0-5 min | 5-10 | 10-15 | 15-20 | 20-25 | 25-30 |
+|---|---|---|---|---|---|---|---|
+| premier | 105 072 | 217 592 (30) | **280 874** (26) | 320 216 (27) | 347 968 (27) | 364 976 (21) | **370 700** (15) |
+| second | 104 564 | 194 740 (30) | **274 130** (30) | 340 808 (29) | 401 196 (30) | 471 800 (29) | **534 856** (30) |
 
-Quand k6 n'envoie plus de requêtes, le serveur au repos libère sa mémoire inutilisée : VmRSS retombe à
-286 360 kB. C'est encore 181 288 kB de plus qu'au premier relevé.
+- Second passage : VmRSS croît d'environ 13 Mo par minute, sans palier, soit environ 1,1 ko par
+  estimation. Elle atteint 564 148 kB après la charge.
+- Premier passage : quand k6 n'envoie plus de requêtes, le serveur au repos libère sa mémoire
+  inutilisée. VmRSS retombe à 286 360 kB, encore 181 288 kB de plus qu'au premier relevé.
 
 La charge, d'après k6 :
 
-| Élément | Prévu (A2) | Obtenu |
-|---|---|---|
-| Requêtes | 360 000, soit 200 par seconde | 195 642, soit 108 par seconde en moyenne |
-| Itérations abandonnées | 0 | 164 439 : aucun des 20 utilisateurs virtuels n'était libre |
-| Requêtes en échec | — | 182 (0,09 %) : connexion coupée par le serveur |
-| Durée | — | médiane 1,58 ms ; p90 162 ms ; p95 318 ms ; p99 1,57 s ; maximum 47,44 s |
-| Contrôles | — | 195 460 réponses conformes (statut 200, forme d'EF-TAR-09) |
+| Élément | Prévu (A2) | Premier passage | Second passage |
+|---|---|---|---|
+| Requêtes | 360 000, soit 200 par seconde | 195 642, soit 108 par seconde en moyenne | 359 394, soit 199,7 par seconde |
+| Itérations abandonnées | 0 | 164 439 | 607 (0,17 %) |
+| Requêtes en échec | — | 182 (0,09 %) : connexion coupée par le serveur | 0 |
+| Durée : médiane ; p95 ; p99 ; maximum | — | 1,58 ms ; 318 ms ; 1,57 s ; 47,44 s | 1,48 ms ; 2,43 ms ; 7,11 ms ; 2,26 s |
+| Contrôles réussis (statut 200, forme d'EF-TAR-09) | — | 195 460 sur 195 642 | 359 394 sur 359 394 |
 
-Les instantanés (`comparer-instantanes.mjs`) :
+Au second passage, k6 signale 19 s après le début qu'il manque d'utilisateurs virtuels. Il ne le
+signale qu'une fois.
+
+Les instantanés du premier passage (`comparer-instantanes.mjs`) :
 
 | Mesure | À 1 min | Après la charge | Écart |
 |---|---|---|---|
@@ -89,14 +106,16 @@ Les classes qui ont le plus grossi entre les deux :
   requête témoin envoyée avec le premier instantané (§ 6). Aucune entrée n'est retirée, et la limite
   est de 1 000.
 - Il retient 101,1 % de la croissance du tas, environ 534 octets par entrée ; le reste du tas a
-  légèrement diminué. La croissance de VmRSS a donc une seule cause.
-- Après 20 min, VmRSS croît moins vite. Ce n'est pas une stabilisation : la machine s'arrête alors
-  plus souvent (§ 4) et le serveur sert moins de requêtes, donc ajoute moins d'entrées.
-- Avec les 360 000 requêtes prévues, le cache aurait gardé environ 164 000 entrées de plus, soit
-  environ 88 Mo. La charge perdue ne peut qu'avoir réduit la croissance mesurée.
+  légèrement diminué. La croissance de la mémoire a donc une seule cause.
+- Au premier passage, VmRSS croît moins vite après 20 min. Ce n'était pas une stabilisation : la
+  machine s'arrêtait alors plus souvent (§ 4), et le serveur servait moins de requêtes, donc
+  ajoutait moins d'entrées.
+- Le second passage le confirme. À charge servie constante, conforme à A2, la croissance reste
+  régulière jusqu'à la fin, et le rapport atteint 1,951.
 
-## 4. La machine hôte saturée
+## 4. La machine hôte
 
+Premier passage : la machine est saturée.
 - Relevé à 18 h 52 : la machine a 8 Go de mémoire, et 17,25 Go de mémoire d'échange utilisés sur
   18,4 Go. Sa charge moyenne est de 64 sur les 15 dernières minutes, pour 8 cœurs.
 - Effets pendant la mesure :
@@ -111,25 +130,33 @@ Les classes qui ont le plus grossi entre les deux :
   VmRSS, lue dans la machine virtuelle, reste une mesure juste de la mémoire du processus.
 - Conséquences :
   - la charge offerte était constante, 200 par seconde, mais pas la charge servie, 108 en moyenne :
-    A2 n'est pas tenue par cette exécution ;
+    A2 n'est pas tenue par ce passage ;
   - le verdict de A3 reste valable, car l'écart joue dans le sens prudent (§ 3).
-- Effet possible de la mesure elle-même : après un premier instantané, V8 suit chaque objet déplacé
-  par le ramasse-miettes, jusqu'à l'arrêt du processus. Cette exécution ne permet pas de séparer cet
-  effet de celui de la machine.
-- Pour une charge servie constante : rejouer S5 après avoir libéré la mémoire de la machine, sans
-  instantané. Ceux de cette exécution suffisent à désigner la cause.
+
+Second passage : la machine est soulagée.
+- Avant le lancement, Figma, Chrome et BitTorrent Web sont fermés. La mémoire libre, selon macOS,
+  passe de 27 % à 57 %, et la mémoire d'échange utilisée de 18,6 à 7,1 Go.
+- Pendant la mesure (61 relevés) :
+  - la mémoire d'échange utilisée reste entre 5,7 et 6,9 Go ;
+  - la charge sur 1 min ne dépasse pas 9,9 ;
+  - la machine échange encore des pages : 13,7 Go lus ou écrits en 30 min.
+- Aucun effet visible sur la mesure : aucun échec, un p99 de 7,11 ms, et un relevé de la mémoire
+  toutes les 10 à 12 s.
 
 ## 5. Défaut révélé
 
 **ANO-ENF-PERF-03 — le cache des estimations garde toutes les entrées : la mémoire du serveur croît
 avec chaque estimation.**
 - Étapes : serveur en mémoire qui vient de démarrer ; 200 estimations par seconde pendant 30 min,
-  chacune sur un trajet différent (S5) ; VmRSS relevée toutes les 10 s ; instantanés de la mémoire à
-  1 min et après la charge.
+  chacune sur un trajet différent (S5) ; VmRSS relevée toutes les 10 s ; au premier passage,
+  instantanés de la mémoire à 1 min et après la charge.
 - Attendu : une mémoire stable (ENF-PERF-03), soit un rapport d'au plus 1,10 (A3) ; un cache de 1 000
   entrées au plus (§ 1.2).
-- Obtenu : un rapport de 1,320. Après la charge, le cache compte 195 461 entrées, une par estimation
-  servie. Elles retiennent 104,4 Mo, soit 101,1 % de la croissance du tas entre les deux instantanés.
+- Obtenu :
+  - un rapport de 1,320 au premier passage, puis de 1,951 au second, à charge servie constante ;
+  - après la charge du premier passage, 195 461 entrées dans le cache, une par estimation servie ;
+  - ces entrées retiennent 104,4 Mo, soit 101,1 % de la croissance du tas entre les deux
+    instantanés.
 - Technique : test d'endurance à débit constant (séance 12), relevé de la mémoire résidente,
   comparaison d'instantanés de la mémoire (fuite par cache non borné, séance 12, diapo 295).
 - Dans le code, lu sans être modifié et sans servir d'oracle : `CacheEstimations`
@@ -164,13 +191,16 @@ avec chaque estimation.**
     taille que dans le conteneur, et un fichier terminé par `]}`.
   - Le script attend maintenant sans limite de durée et exige un fichier non vide.
   - Sa requête témoin est devenue `GET /api/admin/stats` sans jeton : elle reçoit 401 et ne touche
-    pas au cache. Dans cette exécution, c'était une estimation, d'où l'entrée en plus.
-- **Instantanés facultatifs.** Sans `INSTANTANES`, le script n'en prend aucun : c'est le cas d'un
-  rejeu, ou de l'étape 6.
-- **Charge servie** : 108 par seconde au lieu de 200 (§ 4).
-- **Étiquette** posée après l'échec observé.
-  - Les résultats gardent les noms d'avant l'étiquette, comme le premier passage de l'étape 3.
-  - Un second passage sous le nom définitif est proposé (§ 4).
+    pas au cache. Au premier passage, c'était une estimation, d'où l'entrée en plus.
+- **Second passage ajouté, sans instantané.**
+  - Le premier n'a pas tenu A2 (§ 4).
+  - Un instantané pris pendant la charge n'est pas neutre : ensuite, V8 suit chaque objet déplacé
+    par le ramasse-miettes, jusqu'à l'arrêt du processus. Ceux du premier passage suffisent à
+    désigner la cause.
+  - Sans `INSTANTANES`, le script n'en prend aucun ; ce sera aussi le cas à l'étape 6.
+- **Étiquette** posée après l'échec observé au premier passage. Ses résultats gardent les noms
+  d'avant l'étiquette, comme le premier passage de l'étape 3 ; ceux du second portent le nom
+  définitif.
 
 ## 7. Comparer les instantanés dans Chrome DevTools
 
@@ -200,19 +230,23 @@ avec chaque estimation.**
 
 ## 8. Limites
 
-- La machine hôte était saturée (§ 4) : charge servie de 108 par seconde, au lieu des 200 prévues.
+- Premier passage : machine saturée, charge servie de 108 par seconde (§ 4). Le second passage tient
+  A2 ; seul le premier mesure le cache.
 - L'horloge est fixée à T0 (§ 4.1) : vues du serveur, les entrées n'expirent jamais. La durée de vie
   de 5 min (§ 1.2) n'est pas éprouvée, seule la limite de 1 000 entrées l'est.
-- VmRSS compte plus que le tas JavaScript : le code, les tampons et, après le premier instantané, les
+- VmRSS compte plus que le tas JavaScript : le code, les tampons et, après un instantané, les
   structures de V8 qui suivent les objets. Les instantanés ne mesurent que le tas. Les deux mesures
   vont dans le même sens.
-- Les fenêtres du critère A3 ont 26 et 15 relevés au lieu de 30 (§ 4). Les médianes restent
-  robustes : la plus petite valeur entre 25 et 30 min (369 120 kB) dépasse la plus grande entre 5 et
-  10 min (299 336 kB).
+- Les fenêtres du critère A3 ont, au premier passage, 26 et 15 relevés au lieu de 30 ; au second,
+  30 et 30. Les médianes restent robustes : la plus petite valeur entre 25 et 30 min dépasse la plus
+  grande entre 5 et 10 min, 369 120 contre 299 336 kB au premier passage, et 502 124 contre
+  303 992 kB au second.
 - S1 (étape 2) le laissait prévoir : VmRSS y était passée de 116 308 à 363 516 kB en 1 min, pour
   152 192 estimations différentes. S1 n'était pas conçu pour mesurer la mémoire.
 
 ## 9. Durées
 
-Mesure : 30 min 17 s de charge, puis 10 min 15 s pour le second instantané. Analyse des instantanés :
-11 s. Au total, environ 45 min.
+- Premier passage : 30 min 17 s de charge, puis 10 min 15 s pour le second instantané. L'analyse des
+  instantanés prend 11 s.
+- Second passage : 30 min de charge, 31 min en tout.
+- Au total, environ 1 h 20.

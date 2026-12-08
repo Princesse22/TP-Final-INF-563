@@ -97,6 +97,9 @@ describe('EF-TAR-06 / ENF-HOR-01 — majoration de nuit à l\'heure de Douala', 
     { id: 'C3', d: 2600, a: 0, h: MINUIT_DOUALA, tranches: 4, minutes: 0, nuit: true, montant: 800, verifie: '00:00:00 Douala' },
     { id: 'C4', d: 2600, a: 0, h: FIN_NUIT, tranches: 4, minutes: 0, nuit: true, montant: 800, verifie: '05:59:59 Douala' },
     { id: 'C5', d: 2600, a: 0, h: MATIN, tranches: 4, minutes: 0, nuit: false, montant: 600, verifie: '06:00:00 Douala, borne exclue', ano: 'ANO-EF-TAR-06' },
+    // Ajoutés après Stryker : heures où UTC et Douala sont du même côté (nuit / jour), donc sans le défaut de fuseau
+    { id: 'C6', d: 2600, a: 0, h: new Date('2026-11-23T22:30:00Z'), tranches: 4, minutes: 0, nuit: true, montant: 800, verifie: '23:30 Douala (22 h 30 UTC)' },
+    { id: 'C7', d: 2600, a: 0, h: new Date('2026-11-23T06:30:00Z'), tranches: 4, minutes: 0, nuit: false, montant: 600, verifie: '07:30 Douala (6 h 30 UTC)' },
   ], '$id nuit=$nuit, $montant FCFA ($verifie)');
 });
 

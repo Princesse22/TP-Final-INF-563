@@ -151,6 +151,8 @@ describe('EF-CHF-02 — téléphone', () => {
     { id: 'CHF-02-I8', tel: '+23769912345a', raison: 'lettre' },
     { id: 'CHF-02-I9', tel: '', raison: 'vide' },
     { id: 'CHF-02-I10', tel: null, raison: 'non chaîne' },
+    { id: 'CHF-02-I11', tel: ['+237699123456'], raison: 'tableau contenant un numéro valide (non chaîne)' },
+    { id: 'CHF-02-I12', tel: 'x+237699123456', raison: 'caractère avant +237' },
   ])('$id « $tel » refusé ($raison)', ({ tel }) => {
     verifier(chauffeur(avec('telephone', tel)), ['telephone']);
   });
@@ -196,6 +198,8 @@ describe('EF-CHF-04 — permis (2 majuscules + 7 chiffres)', () => {
     { id: 'CHF-04-I7', permis: 'LT 1234567', raison: 'espace' },
     { id: 'CHF-04-I8', permis: '1234567LT', raison: 'ordre inversé' },
     { id: 'CHF-04-I9', permis: '', raison: 'vide' },
+    { id: 'CHF-04-I10', permis: ['LT1234567'], raison: 'tableau contenant un permis valide (non chaîne)' },
+    { id: 'CHF-04-I11', permis: 'xLT1234567', raison: 'caractère avant les lettres' },
   ])('$id « $permis » refusé ($raison)', ({ permis }) => {
     verifier(chauffeur(avec('permis', permis)), ['permis']);
   });
@@ -262,6 +266,7 @@ describe('EF-CHF-06 — date de naissance', () => {
     { id: 'CHF-06-F8', naissance: '', raison: 'vide' },
     { id: 'CHF-06-F9', naissance: null, raison: 'non chaîne' },
     { id: 'CHF-06-F10', naissance: 19900515, raison: 'nombre' },
+    { id: 'CHF-06-F11', naissance: ['1990-05-15'], raison: 'tableau contenant une date valide (non chaîne)' },
   ])('$id format invalide « $naissance » ($raison)', ({ naissance }) => {
     verifier(chauffeur(avec('dateNaissance', naissance)), ['dateNaissance']);
   });

@@ -32,6 +32,8 @@ const A_2000_M = { lat: 4.069086432118374, lon: LON };
 const A_2999_M = { lat: 4.078070654961502, lon: LON };
 const A_3001_M = { lat: 4.078088641393621, lon: LON };
 const A_5000_M = { lat: 4.0960660802959366, lon: LON };
+/** 1 000 m à l'est, même latitude (Δλ = 2·asin(sin(d/2R)/cos φ)) : seul point où la longitude varie. */
+const A_1000_M_EST = { lat: DEPART.lat, lon: 9.77691574243001 };
 
 /** Chauffeur « parfait » (T1) : chaque cas ne modifie que ce qu'il teste. */
 function chauffeur(modif: Partial<Chauffeur> = {}): Chauffeur {
@@ -90,6 +92,8 @@ describe('EF-ATT-01 — valeurs limites (10 courses, note 4,0, 3 km)', () => {
     // « à 3 km au plus » : marge de 1 m, très supérieure à l'erreur des flottants
     { id: 'L-P1', modif: { position: A_2999_M }, attendu: true, verifie: '2 999 m' },
     { id: 'L-P2', modif: { position: A_3001_M }, attendu: false, verifie: '3 001 m' },
+    // Ajouté après Stryker : toutes les autres positions sont sur le méridien (Δλ = 0)
+    { id: 'L-P3', modif: { position: A_1000_M_EST }, attendu: true, verifie: '1 000 m à l\'est (longitude différente)' },
   ], '$id éligible=$attendu ($verifie)');
 });
 
@@ -123,6 +127,10 @@ describe('EF-ATT-02 — le plus proche des éligibles, puis le plus petit identi
         chauffeur({ id: 'chf-b', position: A_1000_M }),
         chauffeur({ id: 'chf-a', position: A_1000_M }),
       ], attendu: 'chf-a', verifie: 'même point : plus petit identifiant' },
+    { id: 'C4b', liste: () => [
+        chauffeur({ id: 'chf-a', position: A_1000_M }),
+        chauffeur({ id: 'chf-b', position: A_1000_M }),
+      ], attendu: 'chf-a', verifie: 'même point, ordre inverse (ajouté après Stryker)' },
     { id: 'C5', liste: () => [
         chauffeur({ id: 'chf-9', position: A_1000_M }),
         chauffeur({ id: 'chf-10', position: A_1000_M }),

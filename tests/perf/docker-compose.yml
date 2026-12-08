@@ -1,0 +1,55 @@
+# Lot 7 — environnement des tests de performance (docs/lot7/etape0-conception.md, § 3).
+# Reprend l'image de MongoDB et le Dockerfile du docker-compose.yml fourni, sans le modifier :
+# ici, l'application n'est publiée que sur 127.0.0.1, et MongoDB ne l'est pas.
+# Images désignées par leur empreinte (téléchargées le 08/12/2026) : MongoDB 7.0.48, k6 v2.4.0.
+#
+# Depuis la racine du dépôt :
+#   docker compose -f tests/perf/docker-compose.yml build app
+#   docker compose -f tests/perf/docker-compose.yml up -d app             # données en mémoire
+#   MONGODB_URI=mongodb://mongo:27017 \
+#     docker compose -f tests/perf/docker-compose.yml up -d mongo app     # MongoDB
+#   docker compose -f tests/perf/docker-compose.yml run --rm k6 run estimation.k6.js
+#   docker compose -f tests/perf/docker-compose.yml down                  # sans -v : le volume garde les courses
+#
+# Variables :
+#   MONGODB_URI        vide : données en mémoire ; mongodb://mongo:27017 : MongoDB
+#   NODE_OPTIONS_PERF  options de Node (profilage, instantanés de la mémoire)
+#   APP_CONTEXTE       autre copie du dépôt à construire (par exemple la copie corrigée)
+#   APP_VERSION        étiquette de son image (g03 par défaut)
+name: bendskin-lot7
+
+services:
+  mongo:
+    image: mongo:7.0@sha256:41e8195b2791692695e1dc9bd21cd51d0a3af05fff8ace9304a5c1acf94f1ae1
+    container_name: bendskin-lot7-mongo
+    volumes:
+      - donnees:/data/db
+
+  app:
+    build:
+      context: ${APP_CONTEXTE:-../..}
+      dockerfile: Dockerfile
+    image: bendskin-lot7-app:${APP_VERSION:-g03}
+    container_name: bendskin-lot7-app
+    ports:
+      - "127.0.0.1:3200:3000"
+    environment:
+      MONGODB_URI: ${MONGODB_URI:-}
+      TEST_MODE: "1"
+      TZ: UTC
+      JWT_SECRET: secret-de-test-tres-long-0123456789abcdef
+      PASSERELLE_TIMEOUT_MS: "5000"
+      NODE_OPTIONS: ${NODE_OPTIONS_PERF:-}
+
+  k6:
+    image: grafana/k6@sha256:3d8e5c7f1d53ec59408c2ffbd9943602a0985ffcbd4a2430ec00f3ffca89796e
+    profiles: [outil]
+    working_dir: /scripts
+    volumes:
+      - ./:/scripts
+    environment:
+      BASE_URL: http://app:3000
+
+volumes:
+  donnees:
+    name: bendskin-lot7-donnees

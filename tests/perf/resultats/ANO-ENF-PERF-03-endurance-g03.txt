@@ -1,0 +1,33 @@
+ Container bendskin-lot7-k6-run-a718f472ec8e Creating 
+ Container bendskin-lot7-k6-run-a718f472ec8e Created 
+time="2026-12-08T22:47:59Z" level=warning msg="Insufficient VUs, reached 20 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=ANO-ENF-PERF-03
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 718788  399.325554/s
+    checks_succeeded...: 100.00% 718788 out of 718788
+    checks_failed......: 0.00%   0 out of 718788
+
+    ✓ statut 200
+    ✓ réponse { distanceM, montant, detail }
+
+    HTTP
+    http_req_duration..............: avg=1.85ms min=118.08µs med=1.48ms max=2.26s p(90)=2.09ms p(95)=2.43ms p(99)=7.11ms
+      { expected_response:true }...: avg=1.85ms min=118.08µs med=1.48ms max=2.26s p(90)=2.09ms p(95)=2.43ms p(99)=7.11ms
+    http_req_failed................: 0.00%  0 out of 359394
+    http_reqs......................: 359394 199.662777/s
+
+    EXECUTION
+    dropped_iterations.............: 607    0.337221/s
+    iteration_duration.............: avg=2.1ms  min=358.12µs med=1.74ms max=2.26s p(90)=2.42ms p(95)=2.81ms p(99)=7.79ms
+    iterations.....................: 359394 199.662777/s
+    vus............................: 1      min=0           max=20
+    vus_max........................: 20     min=20          max=20
+
+    NETWORK
+    data_received..................: 126 MB 70 kB/s
+    data_sent......................: 94 MB  52 kB/s
+
+
+

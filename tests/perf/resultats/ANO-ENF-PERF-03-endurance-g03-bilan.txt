@@ -1,0 +1,7 @@
+S5 (g03) — début le 08/12/2026 à 23:47:40
+fin de la charge à 00:17:42 ; code de sortie de k6 : 0
+--- critère A3
+médiane de VmRSS entre 5 et 10 min : 274130 kB (30 relevés)
+médiane de VmRSS entre 25 et 30 min : 534856 kB (30 relevés)
+rapport : 1.951 (limite : 1,10)
+ENF-PERF-03 : croissance de plus de 10 %, critère A3 non tenu

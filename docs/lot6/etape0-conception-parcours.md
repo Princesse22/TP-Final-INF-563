@@ -101,12 +101,16 @@ l'oracle ne demande pas un échappement précis, seulement que rien ne soit inte
 
 | Id | Situation | Attendu | Exigences |
 |---|---|---|---|
-| P5a | course PAYEE de Jean-Paul avec Paul Ngô, préparée par l'API, trace (4,0511 ; 9,7679) → (4,0745 ; 9,7679) | 2 602 m, 600 FCFA, commission 90 | EF-PAI-01, 02, 05 |
+| P5a | course PAYEE de Jean-Paul avec Paul Ngô, préparée par l'API, trace (4,0511 ; 9,7679) → (4,0745 ; 9,7679) | 600 FCFA, commission 90 ; distance non vérifiée (voir sous le tableau) | EF-PAI-02, 05 |
 | | statistiques | +1 course, +600, +90 (2 / 1 200 / 180 avec crs-demo-1) | EF-ADM-02 |
 | | filtre PAYEE ; filtre ANNULEE | 2 lignes ; 0 ligne | EF-ADM-01 |
 | | recherche « ESSOMBA » ; « ngô » ; « .* » | 1 ligne (casse ignorée) ; 2 (même chauffeur) ; 0 (q traité comme du texte) | EF-ADM-01 |
 | P5b | Aïcha ouvre /admin | message d'erreur (403), ni statistiques ni lignes | EF-AUT-03 |
 | P5c | même parcours, course de 525 FCFA (trace de 2 400,3 m) | commissions +79 (169 avec crs-demo-1) | EF-PAI-05, EF-ADM-02 |
+
+P5a : la trace mesure 2 601,96 m, soit 2 602 m arrondis mais 2 601 m tronqués. P5a ne vérifie donc
+pas la distance, objet de P2d ; le montant (600 FCFA) et la commission (90) sont les mêmes dans les
+deux cas. Correction du 08/12, faite en écrivant les tests (étape 3).
 
 P5c : 2 400,3 m, car arrondi et troncature donnent tous deux 2 400 m. Un défaut de la distance
 (P2d) ne peut donc pas fausser ce test, qui ne vise que la commission (« un test, une cause », lot 4).

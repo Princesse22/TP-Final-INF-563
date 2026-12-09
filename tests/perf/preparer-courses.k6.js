@@ -15,6 +15,9 @@
  * - Chaque étape doit renvoyer le statut et l'état attendus ; au premier écart, le script s'arrête.
  * - Au départ, la base ne contient que les données de démonstration ; à la fin, 10 001 courses
  *   payées, avec crs-demo-1. Le script refuse donc de tourner deux fois sur la même base.
+ * - L'adresse d'une action contient l'identifiant de sa course. Les mesures sont donc regroupées par
+ *   action (étiquette name), et l'étiquette url n'est pas collectée : sans cela, k6 créait plus de
+ *   400 000 séries de mesures (docs/lot7/etape3-statistiques.md, § 3 ; corrigé à l'étape 6).
  *
  * L'application tourne sur MongoDB (docs/lot7/etape3-statistiques.md) :
  *   MONGODB_URI=mongodb://mongo:27017 docker compose -f tests/perf/docker-compose.yml up -d mongo app
@@ -38,6 +41,9 @@ export const options = {
     preparation: { executor: 'per-vu-iterations', vus: 1, iterations: NB_COURSES, maxDuration: '1h' },
   },
   thresholds: { checks: ['rate==1'] },
+  // Étiquettes système par défaut de k6, sauf url (voir l'en-tête).
+  systemTags: ['proto', 'subproto', 'status', 'method', 'name', 'group', 'check', 'error', 'error_code',
+    'tls_version', 'scenario', 'service', 'expected_response'],
 };
 
 function lire(r) {
@@ -86,7 +92,8 @@ export default function (jetons) {
   exiger(i, 'créer : 201, DEMANDEE', r, r.status === 201 && c !== null && c.etat === 'DEMANDEE' && typeof c.id === 'string');
 
   const chemin = `${BASE}/api/courses/${encodeURIComponent(c.id)}`;
-  const agir = (action, jeton, corps) => http.post(`${chemin}/${action}`, JSON.stringify(corps || {}), { headers: entetes(jeton) });
+  const agir = (action, jeton, corps) => http.post(`${chemin}/${action}`, JSON.stringify(corps || {}),
+    { headers: entetes(jeton), tags: { name: `${BASE}/api/courses/{id}/${action}` } });
 
   r = agir('attribuer', jetonPassager);
   c = lire(r);

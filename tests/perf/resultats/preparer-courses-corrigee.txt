@@ -1,0 +1,53 @@
+ Container bendskin-lot7-k6-run-48967d701564 Creating 
+ Container bendskin-lot7-k6-run-48967d701564 Created 
+time="2026-12-08T23:59:03Z" level=info msg="1000 courses payées" source=console
+time="2026-12-08T23:59:08Z" level=info msg="2000 courses payées" source=console
+time="2026-12-08T23:59:13Z" level=info msg="3000 courses payées" source=console
+time="2026-12-08T23:59:17Z" level=info msg="4000 courses payées" source=console
+time="2026-12-08T23:59:22Z" level=info msg="5000 courses payées" source=console
+time="2026-12-08T23:59:27Z" level=info msg="6000 courses payées" source=console
+time="2026-12-08T23:59:31Z" level=info msg="7000 courses payées" source=console
+time="2026-12-08T23:59:35Z" level=info msg="8000 courses payées" source=console
+time="2026-12-08T23:59:40Z" level=info msg="9000 courses payées" source=console
+time="2026-12-08T23:59:44Z" level=info msg="10000 courses payées" source=console
+time="2026-12-08T23:59:44Z" level=info msg="courses payées en base : 10001" source=console
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 60001   1267.725003/s
+    checks_succeeded...: 100.00% 60001 out of 60001
+    checks_failed......: 0.00%   0 out of 60001
+
+    ✓ créer : 201, DEMANDEE
+    ✓ attribuer : 200, ACCEPTEE, chauffeur du point de départ
+    ✓ arriver : 200, ARRIVEE
+    ✓ démarrer : 200, EN_COURS
+    ✓ terminer : 200, TERMINEE, 2 400 m, 525 FCFA
+    ✓ payer par MTN : 200, PAYEE
+    ✓ à la fin : 10 001 courses payées
+
+    HTTP
+    http_req_duration..............: avg=735.23µs min=303µs  med=433.66µs max=134.29ms p(90)=1.75ms p(95)=1.85ms
+      { expected_response:true }...: avg=735.23µs min=303µs  med=433.66µs max=134.29ms p(90)=1.75ms p(95)=1.85ms
+    http_req_failed................: 0.00% 0 out of 60008
+    http_reqs......................: 60008 1267.872902/s
+
+    EXECUTION
+    iteration_duration.............: avg=4.68ms   min=2.35ms med=4.13ms   max=109.28ms p(90)=5.7ms  p(95)=6.69ms
+    iterations.....................: 10000 211.283979/s
+    vus............................: 1     min=1          max=1
+    vus_max........................: 1     min=1          max=1
+
+    NETWORK
+    data_received..................: 55 MB 1.2 MB/s
+    data_sent......................: 25 MB 536 kB/s
+
+
+

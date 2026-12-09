@@ -7,16 +7,19 @@ explique la lenteur mesurée à l'étape 3 (ANO-ENF-PERF-02), comme le demande l
 enfin un point d'accès lent avec node --cpu-prof ou Chrome DevTools, et expliquez à partir du flame
 graph d'où vient la lenteur. »
 
-Fichiers — 1 script et 2 outils :
+Fichiers — 1 script et 3 outils :
 - `tests/perf/profil-statistiques.sh` — S6 : conditions, 5 appels chronométrés, arrêt du serveur,
   copie et résumé du profil ;
 - `tests/perf/outils/resumer-profil.mjs` — résumé d'un profil : périodes d'activité, répartition du
   temps, fonctions les plus coûteuses ;
 - `tests/perf/outils/fabrique-profil.mjs` — sa vérification : un processus au déroulé connu ;
+- `tests/perf/outils/detailler-appels.mjs` — la durée de chaque partie des appels, relevée dans le
+  profil (§ 3) ;
 - `tests/perf/resultats/` :
   - `profil-statistiques-g03.cpuprofile` — le profil (1 056 ko), à ouvrir dans DevTools (§ 6) ;
   - `profil-statistiques-g03-bilan.txt` — la sortie du script : durées des appels, arrêt, résumé ;
-  - `profil-statistiques-g03-resume.txt` — le résumé seul.
+  - `profil-statistiques-g03-resume.txt` — le résumé seul ;
+  - `profil-statistiques-g03-appels.txt` — les parties de chaque appel.
 
 Conception : [étape 0](etape0-conception.md), § 5 (S6). Mesures reprises :
 [étape 3](etape3-statistiques.md) (S3, S4).
@@ -116,11 +119,14 @@ Un appel, d'après le profil (appels 2 à 5) :
 | Partie | Durée | Dans le flame graph |
 |---|---|---|
 | lecture des 10 001 courses, et passage d'un appel au suivant | 0,18 à 0,22 s | `toArray` → `deserializeObject` (décodage), puis `courses` → `sansId` (copie) |
-| 10 001 lectures de chauffeurs | 1,33 à 1,41 s, soit 87 à 90 % de l'appel | `chauffeur` → `findOne` → … → `writeCommand` → `writeBuffer`, l'attente, puis `next` → `deserializeObject` |
+| 10 001 lectures de chauffeurs | 1,33 à 1,41 s, soit 87 à 91 % de l'appel | `chauffeur` → `findOne` → … → `writeCommand` → `writeBuffer`, l'attente, puis `next` → `deserializeObject` |
 
-Ces durées sont relevées dans le profil d'après les échantillons de `DepotMongo.chauffeur` (§ 7) :
-- la boucle va du premier au dernier de ces échantillons dans un appel ;
-- le reste sépare le dernier d'un appel du premier du suivant.
+Ces durées viennent de `outils/detailler-appels.mjs`, dont le résultat est
+`profil-statistiques-g03-appels.txt`. L'outil découpe le profil d'après les échantillons dont la
+pile contient `DepotMongo.chauffeur` :
+- la boucle d'un appel va du premier au dernier de ces échantillons ;
+- l'écart sépare la fin d'une boucle du début de la suivante. Les 4 plus grands écarts, de 180 à
+  215 ms, séparent les 5 appels ; le plus grand des autres n'est que de 78 ms.
 
 - **La lenteur vient de la boucle des lectures de chauffeurs** : 10 001 `findOne` successifs, un par
   course payée. C'est ANO-EF-ADM-03 (S4 : 10 002 lectures par appel). Chaque lecture ne coûte
@@ -138,8 +144,9 @@ Ces durées sont relevées dans le profil d'après les échantillons de `DepotMo
   - ouvrir et lire un curseur : `cursorInit`, `next` ;
   - reprendre une promesse à chaque `await` : `runMicrotasks`, et 368 ms d'`async_hooks`.
 - **La lecture des courses pèse peu.** Elle se fait une fois par appel, et prend au plus 0,18 à
-  0,22 s. Son décodage et sa copie par `sansId` y comptent pour environ 0,13 s de calcul. C'est la
-  réponse à la question laissée par l'étape 3 (§ 4, ANO-ENF-PERF-02).
+  0,22 s. Le calcul qu'elle demande prend 132 ms par appel : réception et décodage par `toArray`,
+  puis copie par `sansId`. C'est la réponse à la question laissée par l'étape 3 (§ 4,
+  ANO-ENF-PERF-02).
 - **Conclusion.** ANO-ENF-PERF-02 et ANO-EF-ADM-03 ont la même cause, maintenant mesurée. Un seul
   rapport d'anomalie peut citer les deux exigences, comme l'étape 3 le prévoyait.
 - **Ordre de grandeur, pas une mesure.** Si les chauffeurs étaient lus une seule fois, il resterait
@@ -158,6 +165,9 @@ Ces durées sont relevées dans le profil d'après les échantillons de `DepotMo
 - Les profils de `--cpu-prof` marquent donc bien l'attente du fil principal (`(idle)`).
 - Pour la conception (« À vérifier ») : aux deux passages, `docker stop` arrête le serveur proprement.
   Next.js ferme le serveur, appelle `process.exit(0)`, et Node écrit le profil.
+- `detailler-appels.mjs` est confronté à une mesure indépendante, les durées relevées par curl. Pour
+  les appels 2 à 5, l'écart ajouté à la boucle dépasse la durée mesurée par curl de 17 à 35 ms
+  seulement, soit le temps qui sépare deux lancements de curl.
 
 ## 5. Écarts à la fiche de l'étape 0
 
@@ -228,8 +238,9 @@ Ces durées sont relevées dans le profil d'après les échantillons de `DepotMo
 - 5 appels seulement, dont un premier plus lent : les parts reflètent surtout les 4 appels suivants.
 - L'attente (`(idle)`) compte aussi le court intervalle entre deux appels : curl se termine, puis le
   script relance curl.
-- Les durées par partie d'un appel (§ 3) ont été relevées dans le profil par un script d'analyse
-  ponctuel, non versionné. La marche à suivre du § 6 permet de les retrouver dans DevTools.
+- Les bornes d'une boucle (§ 3) sont celles de ses échantillons de `DepotMongo.chauffeur`, un toutes
+  les 13 ms en moyenne. Les durées des boucles et les écarts sont donc précis à quelques dizaines de
+  millisecondes.
 - Observation hors du champ de S6, sans verdict : la connexion occupe le fil principal 37 ms avec
   `scryptSync`, un hachage synchrone du mot de passe.
 

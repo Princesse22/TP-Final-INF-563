@@ -1,0 +1,128 @@
+# Lot 8 — environnement des tests de sécurité (docs/lot8/etape0-conception.md, § 3 ;
+# docs/lot8/etape2-outillage.md). Reprend l'image de l'application construite au lot 7 et l'image de
+# MongoDB du lot 7. L'application n'est publiée que sur 127.0.0.1, et MongoDB ne l'est pas.
+# Les outils (profil « outil ») ne démarrent qu'à la demande, avec « run --rm ».
+# Images désignées par leur empreinte (téléchargées le 09/12/2026).
+#
+# Depuis la racine du dépôt :
+#   docker compose -f tests/securite/docker-compose.yml run --rm modules         # une fois : npm ci
+#   docker compose -f tests/securite/docker-compose.yml run --rm vitest          # npx vitest run
+#   docker compose -f tests/securite/docker-compose.yml run --rm eslint-modules  # une fois : ESLint
+#   docker compose -f tests/securite/docker-compose.yml run --rm eslint src
+#   docker compose -f tests/securite/docker-compose.yml run --rm npm-audit
+#   docker compose -f tests/securite/docker-compose.yml run --rm semgrep scan …
+#   docker compose -f tests/securite/docker-compose.yml run --rm trivy fs …
+#   docker compose -f tests/securite/docker-compose.yml up -d app                # production, en mémoire
+#   docker compose -f tests/securite/docker-compose.yml run --rm zap zap-baseline.py …
+#   docker compose -f tests/securite/docker-compose.yml down                     # sans -v : les volumes restent
+#
+# Variables :
+#   DEPOT        copie à analyser : le dépôt par défaut, la copie corrigée pour les faux positifs
+#   MONGODB_URI  vide : données en mémoire ; mongodb://mongo:27017 : MongoDB
+#   TEST_MODE    vide : production, sans points d'accès de test (§ 4.1) ; 1 : mode test
+name: bendskin-lot8
+
+x-node: &node
+  image: node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+  profiles: [outil]
+
+services:
+  mongo:
+    image: mongo:7.0@sha256:41e8195b2791692695e1dc9bd21cd51d0a3af05fff8ace9304a5c1acf94f1ae1
+    container_name: bendskin-lot8-mongo
+    volumes:
+      - donnees:/data/db
+
+  app:
+    image: bendskin-lot7-app:g03
+    container_name: bendskin-lot8-app
+    ports:
+      - "127.0.0.1:3300:3000"
+    environment:
+      MONGODB_URI: ${MONGODB_URI:-}
+      TEST_MODE: ${TEST_MODE:-}
+      TZ: UTC
+      JWT_SECRET: secret-de-test-tres-long-0123456789abcdef
+      PASSERELLE_TIMEOUT_MS: "5000"
+
+  # Dépendances du projet pour Vitest, installées dans un volume : le node_modules de la machine,
+  # compilé pour macOS, n'est ni lu ni modifié.
+  modules:
+    <<: *node
+    working_dir: /depot
+    command: ["npm", "ci", "--no-audit", "--no-fund"]
+    volumes:
+      - ${DEPOT:-../..}:/depot:ro
+      - modules:/depot/node_modules
+
+  vitest:
+    <<: *node
+    working_dir: /depot
+    entrypoint: ["npx", "vitest"]
+    command: ["run"]
+    volumes:
+      - ${DEPOT:-../..}:/depot:ro
+      - modules:/depot/node_modules
+
+  # ESLint et typescript-eslint, hors du package.json du dépôt (choix A2) : tests/securite/outils.
+  eslint-modules:
+    <<: *node
+    working_dir: /outils
+    command: ["npm", "ci", "--no-audit", "--no-fund"]
+    volumes:
+      - ./outils:/outils
+      - eslint:/outils/node_modules
+
+  eslint:
+    <<: *node
+    working_dir: /depot
+    entrypoint: ["/outils/node_modules/.bin/eslint", "--config", "/outils/eslint.config.mjs"]
+    volumes:
+      - ${DEPOT:-../..}:/depot:ro
+      - ./outils:/outils:ro
+      - eslint:/outils/node_modules:ro
+
+  # Sur package-lock.json seulement (étape 0, § 3) : le node_modules de la machine n'est pas lu.
+  npm-audit:
+    <<: *node
+    working_dir: /depot
+    entrypoint: ["npm", "audit", "--package-lock-only"]
+    volumes:
+      - ${DEPOT:-../..}:/depot:ro
+
+  semgrep:
+    image: semgrep/semgrep@sha256:0c8dfa7aa1ca8c50233ec9110e8cd88d139dedd603d56507493f74c6f4b3e062  # 1.187.0
+    profiles: [outil]
+    working_dir: /src
+    entrypoint: ["semgrep"]
+    environment:
+      SEMGREP_SEND_METRICS: "off"
+      SEMGREP_ENABLE_VERSION_CHECK: "0"
+    volumes:
+      - ${DEPOT:-../..}:/src:ro
+      - ./resultats:/resultats
+
+  trivy:
+    image: aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36  # 0.77.0
+    profiles: [outil]
+    working_dir: /depot
+    volumes:
+      - ${DEPOT:-../..}:/depot:ro
+      - trivy:/root/.cache/trivy
+      - ./resultats:/resultats
+
+  zap:
+    image: zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c  # 2.17.1
+    profiles: [outil]
+    volumes:
+      - ./resultats:/zap/wrk
+
+volumes:
+  donnees:
+    name: bendskin-lot8-donnees
+  modules:
+    name: bendskin-lot8-modules
+  eslint:
+    name: bendskin-lot8-eslint
+  trivy:
+    name: bendskin-lot8-trivy

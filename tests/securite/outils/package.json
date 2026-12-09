@@ -1,0 +1,11 @@
+{
+  "name": "bendskin-lot8-outils",
+  "private": true,
+  "description": "Lot 8 : ESLint et typescript-eslint, installés dans un volume Docker (tests/securite/docker-compose.yml), hors du package.json du dépôt (choix A2).",
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.75.0"
+  }
+}

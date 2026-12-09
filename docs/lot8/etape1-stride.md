@@ -198,7 +198,7 @@ A7 de l'étape 0). Le bilan de conformité viendra à l'étape 7, après T5.
 | M19 | P2 à P5 | D | Validation trop lente sur une saisie choisie (expression régulière, chaîne énorme). | ENF-PERF-04 | A06 | T6 | à vérifier ; aucune expression à risque repérée |
 | M20 | P4 | I | `GET /api/courses/:id` ne contrôle pas l'accès : tout utilisateur connecté lit la course d'autrui (positions de départ et d'arrivée, noms, montant). | EF-CYC-02, ENF-SEC-01 | A01 | lot 4 : ANO-EF-CYC-02 | démontré |
 | M21 | P4 | E | Action sur la course d'autrui ou hors de son rôle : transitions, paiement, notation, annulation. | EF-AUT-03, F5, ENF-SEC-01 | A01 | lot 4 | conforme |
-| M22 | P4 | T | Double débit : `payer` passe la course à PAIEMENT_EN_COURS par une écriture simple, sans la transition conditionnelle des autres actions. Deux demandes simultanées peuvent toutes deux débiter. | EF-PAI-03, EF-PAI-07 | A06 | lots 5 et 9 (§ 5.3) | présumé, hors lot 8 |
+| M22 | P4 | T | Double débit : `payer` passe la course à PAIEMENT_EN_COURS par une écriture simple, sans la transition conditionnelle des autres actions. Deux demandes simultanées débitent toutes deux. | EF-PAI-03, EF-PAI-07 | A06 | lot 9 : ANO-EF-PAI-03, rapport ANO-A12 (§ 5.3) | démontré |
 | M23 | P4 | T | Montant gonflé par le chauffeur : la distance facturée est celle de la trace qu'il envoie, sans contrôle de vraisemblance (vitesse, départ, arrivée). | — (EF-PAI-01 fait confiance à la trace) | A06 | — | observation |
 | M24 | P2, P4 | T | Champs en plus : `depart`, `arrivee` (création d'une course) et `position` (inscription d'un chauffeur) sont enregistrés tels quels dès que `lat` et `lon` sont valides. Tout autre champ, de toute taille, entre en base. | — | A08 | — | observation |
 | M25 | P4 | D | Chauffeurs accaparés : un passager peut créer et faire attribuer des courses en série. Chaque attribution rend un chauffeur indisponible (EF-ATT-04), sans limite par passager, et l'annulation reste gratuite avant 120 s (R2). | — | A06 | — | observation |
@@ -286,12 +286,24 @@ proposée au § 6.
 - Lot 4 (André) : M02 (`ANO-EF-AUT-04`), M20 (`ANO-EF-CYC-02`). Tests conformes : M21, M26.
 - Lot 6 : M10 (`ANO-EF-NOT-03`, parcours e2e P4b).
 - Lot 7 : M18 et M41 (`ANO-ENF-PERF-03`), M28 (`ANO-ENF-PERF-02`, `ANO-EF-ADM-03`).
+- Lot 9 (André) : M22 (`ANO-EF-PAI-03`), voir § 5.3.
 
-### 5.3 Défaut présumé hors du lot 8
+### 5.3 Défaut hors du lot 8
 
 M22, le double débit (EF-PAI-03, EF-PAI-07). Il relève du lot 5 (« envoyez plusieurs demandes de
 paiement en même temps pour la même course ») et du lot 9 (« une course n'est jamais débitée deux
 fois »).
+
+Présumé ici à la lecture du code, il a été démontré le même jour par le lot 9 (André, branche
+`andre/lots-3-4-9`, pas encore fusionnée). Le constat date d'une fusion d'essai du 09/12 :
+- TLC trouve une trace à deux débits dans la variante non atomique du modèle
+  (`formel/BendSkin_NonAtomique.cfg`) ;
+- rejouée sur l'API, la trace donne deux 200 et deux débits, au lieu d'un 200, d'un 409 et d'un
+  seul débit : tests `ANO-EF-PAI-03 deux paiements simultanés…` de
+  `tests/api/tla-traces.api.test.ts` ;
+- rapport ANO-A12 (`docs/anomalies/ANO-A12.md`), qui renvoie au lot 5 pour un rapport unique.
+
+Le lot 8 n'y ajoute rien.
 
 ### 5.4 Chaînes d'attaque
 
@@ -322,6 +334,8 @@ Sans verdict, faute d'exigence du CdC :
    connexion de l'administrateur de démonstration. C'est une observation, sans verdict : le CdC ne
    l'interdit pas.
 2. **M22** : le signaler aux responsables des lots 5 et 9, avec la lecture du code qui le fonde.
+   Devenue sans objet : le lot 9 l'a démontré entre-temps (§ 5.3). Message non envoyé, décision du
+   09/12.
 3. **M17 : pas de test au lot 8.** Un test de deux inscriptions simultanées aurait bien un oracle
    (EF-CHF-10). Mais si la version de référence de l'enseignant garde ce comportement, le test y
    échouerait aussi : faux positif (−0,5). Question à trancher avec le groupe.

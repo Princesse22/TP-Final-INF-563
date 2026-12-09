@@ -1,0 +1,9 @@
+=== profil-statistiques-g03.cpuprofile : 5 appels, 10 001 lectures de chauffeurs par appel
+boucles des lectures de chauffeurs (échantillons dont la pile contient DepotMongo.chauffeur) ; écart : temps depuis la fin de la boucle précédente :
+  appel 1 : de 26,48 à 28,19 s, soit 1,70 s, 0,170 ms par lecture
+  appel 2 : de 28,39 à 29,80 s, soit 1,41 s, 0,141 ms par lecture ; écart 203 ms
+  appel 3 : de 29,98 à 31,38 s, soit 1,40 s, 0,140 ms par lecture ; écart 180 ms
+  appel 4 : de 31,59 à 32,98 s, soit 1,40 s, 0,140 ms par lecture ; écart 211 ms
+  appel 5 : de 33,20 à 34,53 s, soit 1,33 s, 0,133 ms par lecture ; écart 215 ms
+séparation des appels : les 4 plus grands écarts entre deux de ces échantillons vont de 180 à 215 ms ; le plus grand des autres est de 78 ms
+lecture des courses (pile contenant DepotMongo.courses, ou toArray du pilote MongoDB) : 659 ms d'activité sur tout le profil, soit 132 ms par appel

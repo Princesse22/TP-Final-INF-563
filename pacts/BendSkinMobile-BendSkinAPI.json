@@ -1,0 +1,296 @@
+{
+  "consumer": {
+    "name": "BendSkinMobile"
+  },
+  "interactions": [
+    {
+      "description": "la lecture d'une course inexistante par l'administrateur",
+      "providerStates": [
+        {
+          "name": "aucune course course-inexistante"
+        }
+      ],
+      "request": {
+        "headers": {
+          "Authorization": "Bearer jeton-exemple"
+        },
+        "matchingRules": {
+          "header": {
+            "Authorization": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "Bearer .+"
+                }
+              ]
+            }
+          }
+        },
+        "method": "GET",
+        "path": "/api/courses/course-inexistante"
+      },
+      "response": {
+        "body": {
+          "erreur": "course introuvable"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "body": {
+            "$.erreur": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          },
+          "header": {
+            "Content-Type": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "application/json.*"
+                }
+              ]
+            }
+          }
+        },
+        "status": 404
+      }
+    },
+    {
+      "description": "la lecture d'une course sans jeton",
+      "providerStates": [
+        {
+          "name": "la course crs-demo-1 existe et appartient au passager connecté"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/api/courses/crs-demo-1"
+      },
+      "response": {
+        "body": {
+          "erreur": "non authentifié"
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "body": {
+            "$.erreur": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          },
+          "header": {
+            "Content-Type": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "application/json.*"
+                }
+              ]
+            }
+          }
+        },
+        "status": 401
+      }
+    },
+    {
+      "description": "la lecture de sa course par le passager",
+      "providerStates": [
+        {
+          "name": "la course crs-demo-1 existe et appartient au passager connecté"
+        }
+      ],
+      "request": {
+        "headers": {
+          "Authorization": "Bearer jeton-exemple"
+        },
+        "matchingRules": {
+          "header": {
+            "Authorization": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "Bearer .+"
+                }
+              ]
+            }
+          }
+        },
+        "method": "GET",
+        "path": "/api/courses/crs-demo-1"
+      },
+      "response": {
+        "body": {
+          "chauffeurId": "chf-1",
+          "etat": "PAYEE",
+          "id": "crs-demo-1",
+          "montant": 600
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "body": {
+            "$.chauffeurId": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.etat": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "DEMANDEE|ACCEPTEE|ARRIVEE|EN_COURS|TERMINEE|PAIEMENT_EN_COURS|PAYEE|ANNULEE"
+                }
+              ]
+            },
+            "$.montant": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "integer"
+                }
+              ]
+            }
+          },
+          "header": {
+            "Content-Type": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "application/json.*"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      }
+    },
+    {
+      "description": "une demande d'estimation entre deux points de Douala",
+      "request": {
+        "body": {
+          "arrivee": {
+            "lat": 4.069,
+            "lon": 9.7679
+          },
+          "depart": {
+            "lat": 4.0511,
+            "lon": 9.7679
+          }
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "method": "POST",
+        "path": "/api/estimations"
+      },
+      "response": {
+        "body": {
+          "detail": {
+            "minutesAttente": 0,
+            "nuit": false,
+            "tranches": 3
+          },
+          "distanceM": 2500,
+          "montant": 525
+        },
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "matchingRules": {
+          "body": {
+            "$.detail.minutesAttente": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "integer"
+                }
+              ]
+            },
+            "$.detail.nuit": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.detail.tranches": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "integer"
+                }
+              ]
+            },
+            "$.distanceM": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "integer"
+                }
+              ]
+            },
+            "$.montant": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "integer"
+                }
+              ]
+            }
+          },
+          "header": {
+            "Content-Type": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "application/json.*"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      }
+    }
+  ],
+  "metadata": {
+    "pact-js": {
+      "version": "17.1.4"
+    },
+    "pactRust": {
+      "ffi": "0.5.8",
+      "models": "1.3.16"
+    },
+    "pactSpecification": {
+      "version": "3.0.0"
+    }
+  },
+  "provider": {
+    "name": "BendSkinAPI"
+  }
+}

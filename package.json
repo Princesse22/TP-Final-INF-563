@@ -27,6 +27,7 @@
     "react-dom": "19.1.10"
   },
   "devDependencies": {
+    "@pact-foundation/pact": "^17.1.4",
     "@playwright/test": "1.63.0",
     "@stryker-mutator/core": "9.6.1",
     "@stryker-mutator/vitest-runner": "9.6.1",

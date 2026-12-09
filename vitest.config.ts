@@ -8,7 +8,7 @@ export default defineConfig({
     include: [
       'tests/unit/**/*.test.ts', 'tests/unit/**/*.test.tsx',
       'tests/api/**/*.test.ts',
-      'tests/integration/**/*.test.ts', // ignorés sans MONGODB_URI (test.skipIf)
+      'tests/integration/**/*.test.ts', // ignorés sans BENDSKIN_URL (serveur lancé avec MongoDB)
       'tests/contrat/**/*.test.ts',     // Pact (lot 4)
       'tests/securite/**/*.test.ts',    // contrôle d'accès, XSS, jetons, fuzzing (lot 8)
     ],

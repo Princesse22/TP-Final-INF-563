@@ -225,6 +225,7 @@ describe('EF-CHF-05 — plaque', () => {
     { id: 'CHF-05-I7', plaque: 'LTX 123 AB', raison: '3 lettres au début' },
     { id: 'CHF-05-I8', plaque: 'LT 123 A', raison: '1 lettre à la fin' },
     { id: 'CHF-05-I9', plaque: '', raison: 'vide' },
+    { id: 'CHF-05-I10', plaque: 'LT 1234 ABCDE', raison: '13 caractères (> 12), ajouté après la couverture' },
   ])('$id « $plaque » refusée ($raison)', ({ plaque }) => {
     verifier(chauffeur(avec('plaque', plaque)), ['plaque']);
   });

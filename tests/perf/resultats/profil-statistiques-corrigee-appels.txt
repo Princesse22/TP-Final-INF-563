@@ -1,0 +1,3 @@
+=== profil-statistiques-corrigee.cpuprofile : 5 appels, 10 001 lectures de chauffeurs par appel
+boucles : 0 échantillon(s) de DepotMongo.chauffeur, trop peu pour 5 appels
+lecture des courses (pile contenant DepotMongo.courses, ou toArray du pilote MongoDB) : 620 ms d'activité sur tout le profil, soit 124 ms par appel

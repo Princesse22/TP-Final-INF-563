@@ -1,0 +1,39 @@
+ Container bendskin-lot7-k6-run-bd0fb3c0877a Creating 
+ Container bendskin-lot7-k6-run-bd0fb3c0877a Created 
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 6       9.686386/s
+    checks_succeeded...: 100.00% 6 out of 6
+    checks_failed......: 0.00%   0 out of 6
+
+    ✓ statut 200
+    ✓ nbCourses = 10 001
+    ✓ chiffreAffaires = 5 250 600
+    ✓ commissions = somme des commissions enregistrées
+    ✓ Paul Ngô (chf-1) : 5001 courses et ses revenus nets
+    ✓ Brice Tchoumi (chf-4) : 5000 courses et ses revenus nets
+
+    HTTP
+    http_req_duration..............: avg=174.43ms min=70.08ms  med=167.02ms max=286.18ms p(90)=262.35ms p(95)=274.27ms
+      { expected_response:true }...: avg=174.43ms min=70.08ms  med=167.02ms max=286.18ms p(90)=262.35ms p(95)=274.27ms
+    http_req_failed................: 0.00%  0 out of 3
+    http_reqs......................: 3      4.843193/s
+
+    EXECUTION
+    iteration_duration.............: avg=167.75ms min=167.75ms med=167.75ms max=167.75ms p(90)=167.75ms p(95)=167.75ms
+    iterations.....................: 1      1.614398/s
+
+    NETWORK
+    data_received..................: 5.8 MB 9.4 MB/s
+    data_sent......................: 920 B  1.5 kB/s
+
+
+

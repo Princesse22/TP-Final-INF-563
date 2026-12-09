@@ -1,0 +1,7 @@
+S5 (corrigee) — début le 09/12/2026 à 01:00:21
+fin de la charge à 01:30:23 ; code de sortie de k6 : 0
+--- critère A3
+médiane de VmRSS entre 5 et 10 min : 180074 kB (30 relevés)
+médiane de VmRSS entre 25 et 30 min : 180904 kB (30 relevés)
+rapport : 1.005 (limite : 1,10)
+ENF-PERF-03 : mémoire stable, critère A3 tenu

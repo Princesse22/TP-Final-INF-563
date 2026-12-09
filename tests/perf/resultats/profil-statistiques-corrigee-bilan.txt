@@ -1,0 +1,64 @@
+S6 (corrigee) — début le 09/12/2026 à 00:56:27 ; 10001 courses payées en base
+connexion de l'administrateur à 00:56:37
+appels à GET /api/admin/stats (statut ; durée en s) :
+  appel 1, fini à 00:56:48 : 200 ; 0.341841
+  appel 2, fini à 00:56:48 : 200 ; 0.182696
+  appel 3, fini à 00:56:48 : 200 ; 0.148617
+  appel 4, fini à 00:56:48 : 200 ; 0.241222
+  appel 5, fini à 00:56:49 : 200 ; 0.154978
+arrêt du serveur (docker stop) à 00:56:59
+code de sortie du serveur : 0 (0 : arrêt propre ; 137 : tué au bout de 10 s)
+profil : tests/perf/resultats/profil-statistiques-corrigee.cpuprofile (744 ko)
+--- résumé (outils/resumer-profil.mjs)
+=== profil-statistiques-corrigee.cpuprofile : 25700 échantillons sur 33,63 s, intervalle médian 1,25 ms
+périodes d'activité (au moins 10 ms de JavaScript ou de ramasse-miettes sur 100 ms ; séparées par plus de 2 s) :
+  1 : de 0,02 à 0,40 s, soit 0,38 s, dont 382 ms d'activité
+  2 : de 8,41 à 9,08 s, soit 0,67 s, dont 64 ms d'activité
+  3 : de 12,05 à 12,22 s, soit 0,17 s, dont 122 ms d'activité
+  4 : de 22,28 à 23,46 s, soit 1,18 s, dont 980 ms d'activité : la plus longue, analysée ci-dessous
+  5 : de 31,32 à 32,01 s, soit 0,69 s, dont 81 ms d'activité
+activité hors des périodes (échantillons isolés) : 38 ms
+
+répartition des 1,18 s de la période analysée :
+      423 ms   35,9 %  pilote MongoDB (mongodb, bson)
+      215 ms   18,2 %  application compilée par Next.js (.next/server)
+      188 ms   15,9 %  ramasse-miettes
+      187 ms   15,9 %  attente (idle)
+       87 ms    7,3 %  Node (node:)
+       36 ms    3,1 %  Next.js
+       31 ms    2,7 %  fonctions natives de V8
+       12 ms    1,0 %  V8 hors JavaScript (program)
+
+fonctions les plus coûteuses en temps propre (Self Time) :
+      207 ms   17,6 %  deserializeObject bson.cjs:3072:27
+      190 ms   16,1 %  sansId 238.js:1:15896
+      188 ms   15,9 %  (garbage collector)
+      187 ms   15,9 %  (idle)
+       53 ms    4,5 %  toUTF8 bson.cjs:276:11
+       33 ms    2,8 %  parseToElements bson.cjs:4434:25
+       23 ms    1,9 %  utf8Slice (native)
+       21 ms    1,8 %  tryReadBasicLatin bson.cjs:167:27
+       19 ms    1,7 %  read utils.js:672:9
+       15 ms    1,2 %  slice node:buffer:640:12
+       14 ms    1,2 %  internalDeserialize bson.cjs:3050:29
+       13 ms    1,1 %  U 238.js:1:12115
+       12 ms    1,0 %  (program)
+        7 ms    0,6 %  promiseInitHook async_hooks:328:25
+        7 ms    0,6 %  toJSValue document.js:94:14
+
+fonctions les plus coûteuses en temps inclusif (Total Time), hors (root) :
+      741 ms   62,9 %  processTicksAndRejections task_queues:71:35
+      736 ms   62,4 %  runMicrotasks (native)
+      425 ms   36,0 %  toArray abstract_cursor.js:363:18
+      410 ms   34,8 %  shift responses.js:235:10
+      410 ms   34,8 %  readBufferedDocuments abstract_cursor.js:167:26
+      354 ms   30,0 %  toObject document.js:208:13
+      347 ms   29,5 %  deserialize bson.cjs:4553:21
+      343 ms   29,1 %  internalDeserialize bson.cjs:3050:29
+      330 ms   28,0 %  deserializeObject bson.cjs:3072:27
+      199 ms   16,9 %  courses 238.js:1:16879
+      192 ms   16,3 %  (anonyme) 238.js:1:16983
+      190 ms   16,1 %  sansId 238.js:1:15896
+      120 ms   10,2 %  toUTF8 bson.cjs:276:11
+       57 ms    4,9 %  get document.js:168:8
+       50 ms    4,3 %  toJSValue document.js:94:14

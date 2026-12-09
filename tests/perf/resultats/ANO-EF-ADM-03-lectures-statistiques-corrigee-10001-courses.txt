@@ -1,0 +1,6 @@
+ANO-EF-ADM-03 (S4) — un appel à GET /api/admin/stats (statut 200), le 09/12/2026 à 00:55:56
+courses payées en base : 10001
+  chauffeurs : find 1, getMore 0, commandes 0, écritures 0
+  courses : find 1, getMore 10, commandes 0, écritures 0
+lectures : 2
+référence : 2 lectures — identique : EF-ADM-03 tenue

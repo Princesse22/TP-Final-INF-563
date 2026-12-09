@@ -1,0 +1,42 @@
+ Container bendskin-lot7-k6-run-83c7c1a4ddf8 Creating 
+ Container bendskin-lot7-k6-run-83c7c1a4ddf8 Created 
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{scenario:estimations}
+    ✓ 'p(95)<300' p(95)=10.99ms
+
+    http_req_failed{scenario:estimations}
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 384998  6405.464752/s
+    checks_succeeded...: 100.00% 384998 out of 384998
+    checks_failed......: 0.00%   0 out of 384998
+
+    ✓ statut 200
+    ✓ réponse { distanceM, montant, detail }
+
+    HTTP
+    http_req_duration..............: avg=6.17ms min=1.42ms med=5.33ms max=264.17ms p(90)=8.17ms p(95)=10.99ms p(99)=14.02ms
+      { expected_response:true }...: avg=6.17ms min=1.42ms med=5.33ms max=264.17ms p(90)=8.17ms p(95)=10.99ms p(99)=14.02ms
+      { scenario:estimations }.....: avg=6.17ms min=1.42ms med=5.33ms max=264.17ms p(90)=8.17ms p(95)=10.99ms p(99)=14.01ms
+    http_req_failed................: 0.00%  0 out of 192500
+      { scenario:estimations }.....: 0.00%  0 out of 192499
+    http_reqs......................: 192500 3202.749013/s
+
+    EXECUTION
+    iteration_duration.............: avg=6.23ms min=1.66ms med=5.39ms max=264.26ms p(90)=8.25ms p(95)=11.04ms p(99)=14.09ms
+    iterations.....................: 192499 3202.732376/s
+    vus............................: 20     min=20          max=20
+    vus_max........................: 20     min=20          max=20
+
+    NETWORK
+    data_received..................: 68 MB  1.1 MB/s
+    data_sent......................: 50 MB  835 kB/s
+
+
+

@@ -1,0 +1,10 @@
+MongoDB GET q=Aïcha: HTTP 200, 1 résultat (contrôle positif)
+MongoDB GET q=.*: HTTP 200, 0 résultat (texte littéral)
+MongoDB GET q=<script>: HTTP 200, 0 résultat (texte littéral)
+MongoDB GET q={$ne:null}: HTTP 200, 0 résultat (texte littéral)
+MongoDB GET q=$where: HTTP 200, 0 résultat (texte littéral)
+MongoDB connexion avec opérateurs en objets: HTTP 400
+Production GET /api/test/journal: HTTP 404
+Production POST /api/test/reset: HTTP 404
+Production POST /api/test/passerelle: HTTP 404
+Production X-Test-Now midi/23h: nuit=False/False (en-tête ignoré)

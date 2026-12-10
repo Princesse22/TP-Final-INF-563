@@ -1,0 +1,57 @@
+ Container bendskin-lot8-vitest-run-d027a4d2c757 Creating
+ Container bendskin-lot8-vitest-run-d027a4d2c757 Created
+
+ RUN  v3.2.7 /depot
+
+stdout | tests/securite/fuzzing.test.ts > T6 - robustesse et 50 ms > fuzz les validations et les routes avec une graine reproductible
+Durée maximale observée : 1.374 ms (graine 5632026)
+
+stdout | tests/securite/jetons.test.ts > T1 - cle de signature des jetons > ANO: ENF-SEC-02 - verifie le jeton avec JWT_SECRET
+2026-12-10T21:25:55.142Z connexion {"id":"admin-1","telephone":"+2376XXXXXX00"}
+
+stdout | tests/securite/injection.test.ts > T4 - injections MongoDB > EF-ADM-01 - traite q comme du texte
+2026-12-10T21:25:55.158Z connexion {"id":"admin-1","telephone":"+2376XXXXXX00"}
+
+stdout | tests/securite/journal.test.ts > T5 - conformite du journal > ANO: ENF-CONF-01 - aucun telephone, mot de passe ou GPS temoin
+2026-12-10T21:25:55.177Z connexion {"id":"1f94aedd-7a63-4484-8e4a-832aa77a5ccb","telephone":"+2376XXXXXX77"}
+
+stdout | tests/securite/journal.test.ts > T5 - conformite du journal > ANO: ENF-CONF-01 - aucun telephone, mot de passe ou GPS temoin
+2026-12-10T21:25:55.227Z chauffeur.inscrit {"id":"ccd7fadb-147c-4ded-b22c-1e648c94e336","telephone":"+2376XXXXXX78"}
+
+ ✓ tests/securite/journal.test.ts (1 test) 227ms
+stdout | tests/securite/fuzzing.test.ts > T6 - robustesse et 50 ms > fuzz les validations et les routes avec une graine reproductible
+2026-12-10T21:25:55.234Z connexion {"id":"pas-1","telephone":"+2376XXXXXX01"}
+
+ ✓ tests/securite/injection.test.ts (3 tests) 320ms
+stdout | tests/securite/jetons.test.ts > T2 - jetons forges > 401 pour algorithme none
+2026-12-10T21:25:55.357Z connexion {"id":"admin-1","telephone":"+2376XXXXXX00"}
+
+stdout | tests/securite/fuzzing.test.ts > T6 - robustesse et 50 ms > fuzz les validations et les routes avec une graine reproductible
+2026-12-10T21:25:55.378Z connexion {"id":"chf-1","telephone":"+2376XXXXXX01"}
+
+stdout | tests/securite/fuzzing.test.ts > T6 - robustesse et 50 ms > fuzz les validations et les routes avec une graine reproductible
+2026-12-10T21:25:55.401Z paiement.ok {"course":"8e7ea58a-2c60-4f23-aa57-a7b5c2332c0d","montant":525}
+
+ ✓ tests/securite/fuzzing.test.ts (1 test) 405ms
+   ✓ T6 - robustesse et 50 ms > fuzz les validations et les routes avec une graine reproductible  402ms
+stdout | tests/securite/jetons.test.ts > T2 - jetons forges > 401 pour cle inconnue
+2026-12-10T21:25:55.569Z connexion {"id":"admin-1","telephone":"+2376XXXXXX00"}
+
+stdout | tests/securite/jetons.test.ts > T2 - jetons forges > 401 pour charge modifiee
+2026-12-10T21:25:55.682Z connexion {"id":"admin-1","telephone":"+2376XXXXXX00"}
+
+stdout | tests/securite/jetons.test.ts > T2 - jetons forges > 401 pour signature retiree
+2026-12-10T21:25:55.803Z connexion {"id":"admin-1","telephone":"+2376XXXXXX00"}
+
+ ✓ tests/securite/jetons.test.ts (5 tests) 802ms
+
+ Test Files  4 passed (4)
+      Tests  10 passed (10)
+   Start at  21:25:54
+   Duration  1.73s (transform 556ms, setup 0ms, collect 2.17s, tests 1.75s, environment 1ms, prepare 444ms)
+
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

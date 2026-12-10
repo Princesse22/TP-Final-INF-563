@@ -63,6 +63,8 @@ services:
     volumes:
       - ${DEPOT:-../..}:/depot:ro
       - modules:/depot/node_modules
+      - ../../vitest.config.ts:/depot/vitest.config.ts:ro
+      - ./:/depot/tests/securite:ro
 
   # ESLint et typescript-eslint, hors du package.json du dépôt (choix A2) : tests/securite/outils.
   eslint-modules:

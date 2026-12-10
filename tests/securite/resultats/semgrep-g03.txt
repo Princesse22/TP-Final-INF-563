@@ -1,0 +1,33 @@
+ Container bendskin-lot8-semgrep-run-39101004df78 Creating 
+ Container bendskin-lot8-semgrep-run-39101004df78 Created 
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 72 files tracked by git with 129 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin      Rules                                                                
+ ─────────────────────────────        ───────────────────                                                               
+  <multilang>      36      72          Community     129                                                                
+  ts               74      40                                                                                           
+  js               68       3                                                                                           
+  yaml              1       2                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 0 (0 blocking)
+ • Rules run: 111
+ • Targets scanned: 72
+ • Parsed lines: ~100.0%
+ • Scan skipped: 
+   ◦ Files matching .semgrepignore patterns: 94
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 111 rules on 72 files: 0 findings.
+(need more rules? `semgrep login` for additional free Semgrep Registry rules)
+

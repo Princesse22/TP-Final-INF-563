@@ -106,6 +106,10 @@ services:
     image: aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36  # 0.77.0
     profiles: [outil]
     working_dir: /depot
+    # Aucune donnée d'usage envoyée à Aqua, ni vérification de version (comme pour Semgrep).
+    environment:
+      TRIVY_DISABLE_TELEMETRY: "true"
+      TRIVY_SKIP_VERSION_CHECK: "true"
     volumes:
       - ${DEPOT:-../..}:/depot:ro
       - trivy:/root/.cache/trivy

@@ -1,0 +1,104 @@
+ Container bendskin-lot8-vitest-run-4984f6e069f7 Creating 
+ Container bendskin-lot8-vitest-run-4984f6e069f7 Created 
+
+ RUN  v3.2.7 /depot
+
+stdout | tests/securite/jetons.test.ts > T1 - cle de signature des jetons > ENO: ENF-SEC-02 - verifie le jeton avec JWT_SECRET
+2026-12-10T21:02:30.893Z connexion {"id":"admin-1","telephone":"+237600000000","motDePasse":"admin-bendskin-2026"}
+
+stdout | tests/securite/injection.test.ts > T4 - injections MongoDB > EF-ADM-01 - traite q comme du texte
+2026-12-10T21:02:30.909Z connexion {"id":"admin-1","telephone":"+237600000000","motDePasse":"admin-bendskin-2026"}
+
+stdout | tests/securite/journal.test.ts > T5 - conformite du journal > ENO: ENF-CONF-01 - aucun telephone, mot de passe ou GPS temoin
+2026-12-10T21:02:30.932Z connexion {"id":"261b842f-c5a6-4e7a-af9b-bd693235cfc5","telephone":"+237699998877","motDePasse":"MotDePasseTemoin-unique"}
+
+ ❯ tests/securite/journal.test.ts (1 test | 1 failed) 167ms
+   × T5 - conformite du journal > ENO: ENF-CONF-01 - aucun telephone, mot de passe ou GPS temoin 166ms
+     → expected '2026-12-10T21:02:30.932Z connexion {"…' not to contain '+237699998877'
+ ✓ tests/securite/fuzzing.test.ts (1 test) 182ms
+ ❯ tests/securite/injection.test.ts (3 tests | 1 failed) 215ms
+   × T3 - contenu injectable > ENO: ENF-SEC-03, EF-NOT-03 - affiche le commentaire comme du texte 19ms
+     → expected '<ul data-testid="liste-avis"><li data…' not to contain '<img'
+   ✓ T4 - injections MongoDB > EF-ADM-01 - traite q comme du texte 123ms
+   ✓ T4 - injections MongoDB > EF-AUT-02 - refuse une connexion avec des objets 72ms
+stdout | tests/securite/jetons.test.ts > T2 - jetons forges > 401 pour algorithme none
+2026-12-10T21:02:31.008Z connexion {"id":"admin-1","telephone":"+237600000000","motDePasse":"admin-bendskin-2026"}
+
+stdout | tests/securite/jetons.test.ts > T2 - jetons forges > 401 pour cle inconnue
+2026-12-10T21:02:31.113Z connexion {"id":"admin-1","telephone":"+237600000000","motDePasse":"admin-bendskin-2026"}
+
+stdout | tests/securite/jetons.test.ts > T2 - jetons forges > 401 pour charge modifiee
+2026-12-10T21:02:31.207Z connexion {"id":"admin-1","telephone":"+237600000000","motDePasse":"admin-bendskin-2026"}
+
+stdout | tests/securite/jetons.test.ts > T2 - jetons forges > 401 pour signature retiree
+2026-12-10T21:02:31.298Z connexion {"id":"admin-1","telephone":"+237600000000","motDePasse":"admin-bendskin-2026"}
+
+ ❯ tests/securite/jetons.test.ts (5 tests | 1 failed) 529ms
+   × T1 - cle de signature des jetons > ENO: ENF-SEC-02 - verifie le jeton avec JWT_SECRET 131ms
+     → promise rejected "JWSSignatureVerificationFailed: signature… { code: '…' }" instead of resolving
+   ✓ T2 - jetons forges > 401 pour algorithme none 109ms
+   ✓ T2 - jetons forges > 401 pour cle inconnue 104ms
+   ✓ T2 - jetons forges > 401 pour charge modifiee 93ms
+   ✓ T2 - jetons forges > 401 pour signature retiree 91ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/securite/injection.test.ts > T3 - contenu injectable > ENO: ENF-SEC-03, EF-NOT-03 - affiche le commentaire comme du texte
+AssertionError: expected '<ul data-testid="liste-avis"><li data…' not to contain '<img'
+
+Expected: [32m"<[7mimg[27m"[39m
+Received: [31m"<[7mul data-testid="liste-avis"><li data-testid="avis"><b>★★★★</b> <span class="texte-avis"><img src=x onerror=alert(1)></span></li></ul>[27m"[39m
+
+ ❯ tests/securite/injection.test.ts:13:22
+     11|       React.createElement(Commentaires, { avis: [{ note: 4, commentair…
+     12|     );
+     13|     expect(html).not.toContain('<img');
+       |                      ^
+     14|     expect(html).toContain('&lt;img');
+     15|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/securite/jetons.test.ts > T1 - cle de signature des jetons > ENO: ENF-SEC-02 - verifie le jeton avec JWT_SECRET
+AssertionError: promise rejected "JWSSignatureVerificationFailed: signature… { code: '…' }" instead of resolving
+ ❯ tests/securite/jetons.test.ts:10:69
+      8|     const jeton = await jetonAdmin();
+      9|     const secret = new TextEncoder().encode(process.env.JWT_SECRET);
+     10|     await expect(jwtVerify(jeton, secret, { algorithms: ['HS256'] })).…
+       |                                                                     ^
+     11|   });
+     12| });
+
+Caused by: JWSSignatureVerificationFailed: signature verification failed
+ ❯ flattenedVerify node_modules/jose/dist/node/esm/jws/flattened/verify.js:94:15
+ ❯ compactVerify node_modules/jose/dist/node/esm/jws/compact/verify.js:15:22
+ ❯ jwtVerify node_modules/jose/dist/node/esm/jwt/verify.js:5:22
+ ❯ tests/securite/jetons.test.ts:10:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_JWS_SIGNATURE_VERIFICATION_FAILED' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/securite/journal.test.ts > T5 - conformite du journal > ENO: ENF-CONF-01 - aucun telephone, mot de passe ou GPS temoin
+AssertionError: expected '2026-12-10T21:02:30.932Z connexion {"…' not to contain '+237699998877'
+
+Expected: [32m"+237699998877"[39m
+Received: [31m"2026-12-10T21:02:30.932Z connexion {"id":"261b842f-c5a6-4e7a-af9b-bd693235cfc5","telephone":"+237699998877","motDePasse":"MotDePasseTemoin-unique"}"[39m
+
+ ❯ tests/securite/journal.test.ts:18:25
+     16|     });
+     17|     const journal = lignesJournal.join('\n');
+     18|     expect(journal).not.toContain(telephone);
+       |                         ^
+     19|     expect(journal).not.toContain(motDePasse);
+     20|     expect(journal).not.toMatch(/latitude|longitude|[-]?4\.[0-9]{4,}/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  3 failed | 7 passed (10)
+   Start at  21:02:29
+   Duration  1.38s (transform 408ms, setup 0ms, collect 1.77s, tests 1.09s, environment 1ms, prepare 432ms)
+
+

@@ -1,0 +1,9 @@
+
+/depot/src/domain/regles.ts
+  2:80  error  'FRAIS_ANNULATION_ARRIVEE' is defined but never used  @typescript-eslint/no-unused-vars
+
+/depot/src/domain/validation.ts
+  7:35  error  Unnecessary escape character: \-  no-useless-escape
+
+✖ 2 problems (2 errors, 0 warnings)
+

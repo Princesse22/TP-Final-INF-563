@@ -28,15 +28,16 @@ Le rapport de la liste complète des dépendances trouve 15 vulnérabilités : 1
 et 4 critiques. Les dépendances de développement expliquent notamment les vulnérabilités de
 `vitest`, `glob` et `tinypool`.
 
-Pour ENF-SEC-04, les vulnérabilités livrées avec l'application sont celles présentes dans
-`dependencies` :
+Pour ENF-SEC-04, l'audit restreint aux dépendances de production trouve 3 vulnérabilités : 1
+critique, 1 élevée et 1 modérée. Les deux alertes les plus graves sont :
 
 | Dépendance | Gravité | Alerte | Verdict |
 |---|---|---|---|
-| `mongodb` 6.22.0 | critique | SRV peut rediriger hors du domaine attendu | ANO-ENF-SEC-04 probable, à confirmer avec le fix 7.8.0 |
-| `postcss` 8.4.31 | élevée/modérée | XSS et informations via CSS/source map | ANO-ENF-SEC-04 probable, dépendance livrée par Next.js |
+| `mongodb` 6.22.0 | critique | SRV peut rediriger hors du domaine attendu | ANO-ENF-SEC-04 : dépendance livrée, correctif annoncé en 7.8.0 |
+| `postcss` 8.4.31 | élevée | XSS et informations via CSS/source map | ANO-ENF-SEC-04 : dépendance livrée par Next.js |
 
-Sortie : `tests/securite/resultats/npm-audit-g03.txt`.
+L'audit complet, dépendances de développement comprises, reste à 15 vulnérabilités. Sorties :
+`tests/securite/resultats/npm-audit-g03.txt` et `npm-audit-prod-g03.txt`.
 
 ## 4. Trivy
 
@@ -46,8 +47,17 @@ Trivy 0.77.0 analyse `package-lock.json` et le `Dockerfile` :
 - 2 erreurs de configuration Docker : utilisateur non-root manquant (élevée) et `HEALTHCHECK`
   absent (faible).
 - Les vulnérabilités confirmées sont `mongodb` et `postcss`, déjà présentes dans npm audit.
+- Le scan de l'image `bendskin-lot7-app:g03` détecte 56 vulnérabilités dans son contenu Node.js
+  (2 critiques, 36 élevées, 17 modérées, 1 faible). L'analyse de l'image inclut aussi des paquets
+  système et des outils Node présents dans l'image ; la sortie brute est conservée pour que ces
+  composants puissent être distingués des dépendances applicatives.
 
-Sortie : `tests/securite/resultats/trivy-fs-g03.txt`.
+`mongodb` et `postcss` sont confirmés dans les dépendances de production de l'application, ce qui
+suffit à constater un écart à ENF-SEC-04. Le scan d'image signale aussi `cross-spawn` critique dans
+`/usr/local/lib/node_modules/npm` : il provient du npm global de l'image Node, pas de
+`app/node_modules`, et l'image lance `node server.js` (pas npm). Les avis de cette dépendance
+concernent l'exécution de batch Windows ; observation sur l'image, pas défaut confirmé du service
+Linux. Sorties : `trivy-fs-g03.txt` et `trivy-image-g03.txt`.
 
 ## 5. Tests Vitest
 
@@ -58,7 +68,7 @@ réussis sur 10.
 | Test | Résultat G03 | Exigence |
 |---|---|---|
 | T1 | échec : le jeton est signé avec `bendskin`, pas `JWT_SECRET` | ANO-ENF-SEC-02 |
-| T2 | réussi : four forgery rejetée 401 | EF-AUT-03 |
+| T2 | réussi : les quatre falsifications sont rejetées 401 | EF-AUT-03 |
 | T3 | échec : `<img>` apparaît tel quel dans le HTML | ANO-ENF-SEC-03 / ANO-EF-NOT-03 |
 | T4 | réussi : recherche textuelle et objets `{$ne:...}` rejetés | EF-ADM-01, EF-AUT-02 |
 | T5 | échec : téléphone complet et mot de passe apparaissent dans le journal | ANO-ENF-CONF-01 |

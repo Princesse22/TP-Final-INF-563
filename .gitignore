@@ -8,3 +8,4 @@ playwright-report
 .env
 next-env.d.ts
 tsconfig.tsbuildinfo
+.DS_Store

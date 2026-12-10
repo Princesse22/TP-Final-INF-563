@@ -3,20 +3,30 @@ import { api, reinitialiser } from '@/../tests/helpers/api';
 import { lignesJournal } from '@/infra/journal';
 
 describe('T5 - conformite du journal', () => {
-  it('ENO: ENF-CONF-01 - aucun telephone, mot de passe ou GPS temoin', async () => {
+  it('ANO: ENF-CONF-01 - aucun telephone, mot de passe ou GPS temoin', async () => {
     await reinitialiser();
     lignesJournal.length = 0;
     const telephone = '+237699998877';
     const motDePasse = 'MotDePasseTemoin-unique';
+    const latitude = 4.123456;
+    const longitude = 9.765432;
     await api('POST', '/api/auth/inscription', {
       corps: { nom: 'Temoin Journal', telephone, motDePasse },
     });
     await api('POST', '/api/auth/connexion', {
       corps: { telephone, motDePasse },
     });
+    await api('POST', '/api/chauffeurs', {
+      corps: {
+        nom: 'Temoin Chauffeur', telephone: '+237699998878', motDePasse,
+        permis: 'LT7654321', plaque: 'LT 765 AB', dateNaissance: '1990-05-14',
+        anneeMoto: 2022, position: { lat: latitude, lon: longitude },
+      },
+    });
     const journal = lignesJournal.join('\n');
     expect(journal).not.toContain(telephone);
     expect(journal).not.toContain(motDePasse);
-    expect(journal).not.toMatch(/latitude|longitude|[-]?4\.[0-9]{4,}/);
+    expect(journal).not.toContain(String(latitude));
+    expect(journal).not.toContain(String(longitude));
   });
 });

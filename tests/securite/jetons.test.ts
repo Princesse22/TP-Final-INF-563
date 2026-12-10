@@ -3,7 +3,7 @@ import { jwtVerify, SignJWT } from 'jose';
 import { api, jetonAdmin, reinitialiser } from '@/../tests/helpers/api';
 
 describe('T1 - cle de signature des jetons', () => {
-  it('ENO: ENF-SEC-02 - verifie le jeton avec JWT_SECRET', async () => {
+  it('ANO: ENF-SEC-02 - verifie le jeton avec JWT_SECRET', async () => {
     await reinitialiser();
     const jeton = await jetonAdmin();
     const secret = new TextEncoder().encode(process.env.JWT_SECRET);
@@ -34,7 +34,9 @@ describe('T2 - jetons forges', () => {
       const charge = Buffer.from(JSON.stringify({ role: 'admin', nom: 'Forge', sub: 'admin' })).toString('base64url');
       forge = `${parties[0]}.${charge}.${parties[2]}`;
     }
-    const stats = await api('GET', '/api/admin/stats', { jeton: forge });
-    expect(stats.statut).toBe(401);
+    for (const url of ['/api/admin/stats', '/api/courses/crs-demo-1']) {
+      const r = await api('GET', url, { jeton: forge });
+      expect(r.statut).toBe(401);
+    }
   });
 });

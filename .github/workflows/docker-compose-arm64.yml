@@ -1,0 +1,11 @@
+services:
+  eslint-modules:
+    platform: linux/arm64
+  eslint:
+    platform: linux/arm64
+  npm-audit:
+    platform: linux/arm64
+  semgrep:
+    platform: linux/arm64
+  trivy:
+    platform: linux/arm64

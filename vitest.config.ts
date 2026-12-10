@@ -14,6 +14,11 @@ export default defineConfig({
     ],
     environment: 'node',
     env: { TEST_MODE: '1', TZ: 'UTC', PASSERELLE_TIMEOUT_MS: '200', JWT_SECRET: 'secret-de-test-tres-long-0123456789abcdef' },
-    coverage: { provider: 'v8', include: ['src/domain/**', 'src/services/**'], reporter: ['text', 'html'] },
+    coverage: {
+      provider: 'v8',
+      include: ['src/domain/**', 'src/services/**'],
+      reporter: ['text', 'html'],
+      thresholds: { statements: 75, branches: 68, functions: 85, lines: 75 },
+    },
   },
 });

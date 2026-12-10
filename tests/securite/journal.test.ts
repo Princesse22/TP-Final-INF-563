@@ -3,7 +3,7 @@ import { api, reinitialiser } from '@/../tests/helpers/api';
 import { lignesJournal } from '@/infra/journal';
 
 describe('T5 - conformite du journal', () => {
-  it('ANO: ENF-CONF-01 - aucun telephone, mot de passe ou GPS temoin', async () => {
+  it('ANO-ENF-CONF-01 - aucun telephone, mot de passe ou GPS temoin', async () => {
     await reinitialiser();
     lignesJournal.length = 0;
     const telephone = '+237699998877';

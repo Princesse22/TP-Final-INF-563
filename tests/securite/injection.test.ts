@@ -5,7 +5,7 @@ import { Commentaires } from '@/app/chauffeurs/[id]/Commentaires';
 import { api, jetonAdmin, reinitialiser } from '@/../tests/helpers/api';
 
 describe('T3 - contenu injectable', () => {
-  it('ANO: ENF-SEC-03, EF-NOT-03 - affiche le commentaire comme du texte', () => {
+  it('ANO-ENF-SEC-03 / EF-NOT-03 - affiche le commentaire comme du texte', () => {
     const charge = '<img src=x onerror=alert(1)>';
     const html = renderToStaticMarkup(
       React.createElement(Commentaires, { avis: [{ note: 4, commentaire: charge, le: null }] }),

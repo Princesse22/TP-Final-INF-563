@@ -1,14 +1,122 @@
-# Pipeline de départ (séance 9) — à compléter : couverture, mutation, SAST, SCA, E2E, seuils bloquants
 name: ci
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
 jobs:
-  tests:
+  quality:
+    name: Types, tests, couverture et build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
       - run: npm run typecheck
-      - run: npm test
-      - run: npx next build
+      - run: npm run test:couverture:conforme
+      - name: Build Next.js
+        run: npm run build
+        env:
+          TEST_MODE: "1"
+          TZ: UTC
+          MONGODB_URI: ""
+          JWT_SECRET: secret-de-test-tres-long-0123456789abcdef
+          NEXT_TELEMETRY_DISABLED: "1"
+
+  mutation:
+    name: Score de mutation (minimum 80 %)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run test:mutation
+
+  static-analysis:
+    name: Analyses statiques
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+      - name: Installer ESLint
+        run: >-
+          docker compose -f tests/securite/docker-compose.yml
+          -f .github/workflows/docker-compose-arm64.yml
+          run --rm eslint-modules
+      - name: ESLint
+        run: >-
+          docker compose -f tests/securite/docker-compose.yml
+          -f .github/workflows/docker-compose-arm64.yml
+          run --rm eslint src
+      - name: Semgrep
+        if: always()
+        run: >-
+          docker compose -f tests/securite/docker-compose.yml
+          -f .github/workflows/docker-compose-arm64.yml
+          run --rm semgrep
+          scan --metrics=off --error
+          --config p/javascript --config p/typescript --config p/react
+          --config p/jwt --config p/secrets .
+
+  dependencies:
+    name: Dépendances (aucune vulnérabilité élevée ou critique)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+      - name: npm audit
+        run: >-
+          docker compose -f tests/securite/docker-compose.yml
+          -f .github/workflows/docker-compose-arm64.yml
+          run --rm npm-audit
+          --audit-level=high
+      - name: Trivy
+        if: always()
+        run: >-
+          docker compose -f tests/securite/docker-compose.yml
+          -f .github/workflows/docker-compose-arm64.yml
+          run --rm trivy
+          fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 /depot
+
+  e2e:
+    name: Tests de bout en bout conformes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e:conforme
+
+  anomalies:
+    name: Tests démontrant les anomalies (non bloquant)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Anomalies Vitest
+        run: npm run test:ano
+      - name: Anomalies E2E
+        if: always()
+        run: npm run test:e2e:ano

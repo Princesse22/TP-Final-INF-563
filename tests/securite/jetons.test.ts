@@ -3,7 +3,7 @@ import { jwtVerify, SignJWT } from 'jose';
 import { api, jetonAdmin, reinitialiser } from '@/../tests/helpers/api';
 
 describe('T1 - cle de signature des jetons', () => {
-  it('ANO: ENF-SEC-02 - verifie le jeton avec JWT_SECRET', async () => {
+  it('ANO-ENF-SEC-02 - verifie le jeton avec JWT_SECRET', async () => {
     await reinitialiser();
     const jeton = await jetonAdmin();
     const secret = new TextEncoder().encode(process.env.JWT_SECRET);

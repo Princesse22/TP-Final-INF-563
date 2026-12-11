@@ -7,7 +7,7 @@ Application de réservation et de paiement de moto-taxis à Douala, fournie pour
 
 ## Démarrer (sans base de données)
 
-Il suffit de Node.js 22 et npm. Docker n'est pas obligatoire.
+Il suffit de Node.js 22.13 ou supérieur et npm. Docker n'est pas obligatoire.
 
 ```bash
 npm ci

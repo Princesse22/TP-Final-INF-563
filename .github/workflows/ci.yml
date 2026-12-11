@@ -45,24 +45,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: docker/setup-qemu-action@v3
-        with:
-          platforms: arm64
       - name: Installer ESLint
         run: >-
           docker compose -f tests/securite/docker-compose.yml
-          -f .github/workflows/docker-compose-arm64.yml
           run --rm eslint-modules
       - name: ESLint
         run: >-
           docker compose -f tests/securite/docker-compose.yml
-          -f .github/workflows/docker-compose-arm64.yml
           run --rm eslint src
       - name: Semgrep
         if: always()
         run: >-
           docker compose -f tests/securite/docker-compose.yml
-          -f .github/workflows/docker-compose-arm64.yml
           run --rm semgrep
           scan --metrics=off --error
           --config p/javascript --config p/typescript --config p/react
@@ -73,20 +67,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: docker/setup-qemu-action@v3
-        with:
-          platforms: arm64
       - name: npm audit
         run: >-
           docker compose -f tests/securite/docker-compose.yml
-          -f .github/workflows/docker-compose-arm64.yml
           run --rm npm-audit
           --audit-level=high
       - name: Trivy
         if: always()
         run: >-
           docker compose -f tests/securite/docker-compose.yml
-          -f .github/workflows/docker-compose-arm64.yml
           run --rm trivy
           fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 /depot
 

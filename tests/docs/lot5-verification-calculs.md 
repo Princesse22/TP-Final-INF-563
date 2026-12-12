@@ -77,14 +77,14 @@ Cinq demandes de paiement sont envoyées en même temps (`Promise.all`), avec un
 
 | Test | Résultat | Exigence | Observation |
 |---|---|---|---|
-| **ANO-GEO-01** d(A, A) = 0 | ❌ Échec (exécuté) | EF-TAR-01 | 433 points sur 2 000 ne donnent pas 0 (jusqu'à 0,134 m) |
-| Symétrie, inégalité triangulaire | ✅ Succès (exécuté) | EF-TAR-01 | |
-| Contrôle de notre haversine, longues distances | ✅ Succès (exécuté) | EF-TAR-01 | |
-| **ANO-GEO-02** courtes distances | ❌ Échec (exécuté) | EF-TAR-01 | 1 972 couples sur 2 000 hors tolérance, écart maximal 3,4 mm : la formule utilisée n'est pas haversine |
-| **ANO-TRACE-01** 2 600,6 m → 2 601 | ❌ Échec : 2 600 *(à confirmer par exécution)* | EF-PAI-01 | Troncature au lieu d'arrondi |
-| **ANO-TRACE-02** 10 × 100,4 m → 1 004 | ❌ Échec : 1 000 *(à confirmer)* | EF-PAI-01 | Arrondi à chaque segment |
-| **ANO-ATT-01** secondes → minutes | ❌ 5 échecs : 180 s → 177 min, 181 s → 178 min… *(à confirmer)* | EF-TAR-04 | Secondes traitées comme des minutes, franchise réduite à 3 |
-| km, degrés, FCFA entiers | ✅ *(à confirmer)* | | |
+| **ANO-GEO-01** d(A, A) = 0 |  Échec (exécuté) | EF-TAR-01 | 433 points sur 2 000 ne donnent pas 0 (jusqu'à 0,134 m) |
+| Symétrie, inégalité triangulaire |  Succès (exécuté) | EF-TAR-01 | |
+| Contrôle de notre haversine, longues distances |  Succès (exécuté) | EF-TAR-01 | |
+| **ANO-GEO-02** courtes distances |  Échec (exécuté) | EF-TAR-01 | 1 972 couples sur 2 000 hors tolérance, écart maximal 3,4 mm : la formule utilisée n'est pas haversine |
+| **ANO-TRACE-01** 2 600,6 m → 2 601 |  Échec : 2 600 *(à confirmer par exécution)* | EF-PAI-01 | Troncature au lieu d'arrondi |
+| **ANO-TRACE-02** 10 × 100,4 m → 1 004 |  Échec : 1 000 *(à confirmer)* | EF-PAI-01 | Arrondi à chaque segment |
+| **ANO-ATT-01** secondes → minutes |  5 échecs : 180 s → 177 min, 181 s → 178 min… *(à confirmer)* | EF-TAR-04 | Secondes traitées comme des minutes, franchise réduite à 3 |
+| km, degrés, FCFA entiers |  *(à confirmer)* | | |
 | Pannes de paiement (5 tests) | *À exécuter* | EF-PAI-03 à 07 | |
 | **ANO-PAI-01** paiements simultanés | *À exécuter*, échec attendu | EF-PAI-03 | |
 

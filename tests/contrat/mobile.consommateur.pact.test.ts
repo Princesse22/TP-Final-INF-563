@@ -10,25 +10,33 @@
  */
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { MatchersV3, PactV3 } from '@pact-foundation/pact';
 import { estimer, suivreCourse } from './clientMobile';
 
-const { boolean, integer, like, regex } = MatchersV3;
-const ETATS = 'DEMANDEE|ACCEPTEE|ARRIVEE|EN_COURS|TERMINEE|PAIEMENT_EN_COURS|PAYEE|ANNULEE';
-const JSON_CT = { 'Content-Type': regex('application/json.*', 'application/json') };
-const JETON = regex('Bearer .+', 'Bearer jeton-exemple');
-
-const pact = new PactV3({
-  consumer: 'BendSkinMobile',
-  provider: 'BendSkinAPI',
-  dir: path.resolve(process.cwd(), 'pacts'),
-  logLevel: 'warn',
+// Pact est ajouté par le lot 4 et absent du package.json fourni avec le sujet. Sans lui, un import
+// statique empêcherait le fichier de se charger : échec sur une version conforme, donc faux positif.
+// Le fichier est alors ignoré ; toute autre erreur de chargement de Pact reste visible.
+const pactLib = await import('@pact-foundation/pact').catch((e: Error & { code?: string }) => {
+  if (e.code === 'ERR_MODULE_NOT_FOUND' || /Cannot find (package|module)/.test(e.message)) return null;
+  throw e;
 });
 
-const DEPART = { lat: 4.0511, lon: 9.7679 };
-const ARRIVEE = { lat: 4.069, lon: 9.7679 };
+describe.skipIf(!pactLib)('Contrat BendSkinMobile → BendSkinAPI', () => {
+  if (!pactLib) return;
+  const { boolean, integer, like, regex } = pactLib.MatchersV3;
+  const ETATS = 'DEMANDEE|ACCEPTEE|ARRIVEE|EN_COURS|TERMINEE|PAIEMENT_EN_COURS|PAYEE|ANNULEE';
+  const JSON_CT = { 'Content-Type': regex('application/json.*', 'application/json') };
+  const JETON = regex('Bearer .+', 'Bearer jeton-exemple');
 
-describe('Contrat BendSkinMobile → BendSkinAPI', () => {
+  const pact = new pactLib.PactV3({
+    consumer: 'BendSkinMobile',
+    provider: 'BendSkinAPI',
+    dir: path.resolve(process.cwd(), 'pacts'),
+    logLevel: 'warn',
+  });
+
+  const DEPART = { lat: 4.0511, lon: 9.7679 };
+  const ARRIVEE = { lat: 4.069, lon: 9.7679 };
+
   test('POST /api/estimations : 200 { distanceM, montant, detail }', async () => {
     pact
       .uponReceiving('une demande d\'estimation entre deux points de Douala')

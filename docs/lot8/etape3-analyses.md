@@ -43,6 +43,14 @@ critique, 1 élevée et 1 modérée. Les deux alertes les plus graves sont :
 L'audit complet, dépendances de développement comprises, reste à 15 vulnérabilités. Sorties :
 `tests/securite/resultats/npm-audit-g03.txt` et `npm-audit-prod-g03.txt`.
 
+Mise à jour du 12/12/2026 : le commit `309aa52` a monté `mongodb` en 7.10.0 et forcé `postcss`
+8.5.35 et `qs` 6.17.1 dans `package.json`, pour que le job `dependencies` du pipeline (lot 10)
+passe. ANO-ENF-SEC-04 reste un défaut de G03 **tel que livré** : `npm-audit-prod-g03.txt` a été
+mesuré avant cette mise à jour. Elle ne change pas nos tests : vérifiés le 12/12 dans Docker avec
+les versions d'origine (Vitest 3.2.7, `mongodb` 6.22.0) et avec les nouvelles (Vitest 4.1.12,
+`mongodb` 7.10.0), ils donnent les mêmes résultats, soit 67 tests `ANO-` en échec et aucun test
+conforme en échec.
+
 ## 4. Trivy
 
 Trivy 0.77.0 analyse `package-lock.json` et le `Dockerfile` :

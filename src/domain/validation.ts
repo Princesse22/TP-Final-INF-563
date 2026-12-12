@@ -4,7 +4,7 @@ import { ageRevolu, enDouala, parseDateIso } from './temps';
 
 export type Erreurs = Record<string, string>;
 
-const RE_NOM = /^[A-Za-z][A-Za-z '-]{1,49}$/;
+const RE_NOM = /^[A-Za-z][A-Za-z '\-]{1,49}$/;
 const RE_TELEPHONE = /^\+237[62]\d{7,8}$/;
 const RE_PERMIS = /^[A-Z]{2}\d{7}$/;
 

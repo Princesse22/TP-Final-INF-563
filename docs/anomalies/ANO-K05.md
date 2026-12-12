@@ -4,7 +4,7 @@
 |---|---|
 | Identifiant et titre | ANO-K05 : à chaque connexion, le journal applicatif écrit le numéro de téléphone complet et le mot de passe en clair |
 | Exigence violée | ENF-CONF-01 (loi n° 2024/017 : « les journaux ne contiennent ni numéro de téléphone complet (format masqué +2376XXXXXX89), ni mot de passe, ni position GPS ») |
-| Environnement | Version G03 du kit, `src/` identique au commit `4c20dcf`. Commit `f9d90c8` (10/12/2026) ; mode mémoire, `TZ=UTC` ; journal lu par `lignesJournal` (`src/infra/journal`) ; Vitest 3.2.7 sous Node 22.23.5 (Docker) ; résultat identique sous Vitest 4.1.12 le 12/12. |
+| Environnement | Version G03 du kit, `src/` identique au commit `4c20dcf`. Commit `f9d90c8` (10/12/2026) ; mode mémoire, `TZ=UTC` ; journal lu par la route de test du kit `GET /api/test/journal`, via `tests/helpers/api.ts` (depuis le 12/12 ; auparavant par `src/infra/journal`, même résultat) ; Vitest 3.2.7 sous Node 22.23.5 (Docker) ; résultat identique sous Vitest 4.1.12 le 12/12. |
 | Préconditions | Application réinitialisée (`reinitialiser()` de `tests/helpers/api.ts`). |
 | Étapes de reproduction | 1. Inscrire un passager avec un téléphone, un mot de passe et des coordonnées GPS uniques (témoins).<br>2. Le connecter (`POST /api/auth/connexion`).<br>3. Inscrire un chauffeur avec une position témoin.<br>4. Lire le journal. |
 | Résultat attendu | Aucune ligne ne contient le téléphone complet, le mot de passe ni les coordonnées témoins. |

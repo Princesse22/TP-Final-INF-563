@@ -1,11 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { api, reinitialiser } from '@/../tests/helpers/api';
-import { lignesJournal } from '@/infra/journal';
 
 describe('T5 - conformite du journal', () => {
   it('ANO-ENF-CONF-01 - aucun telephone, mot de passe ou GPS temoin', async () => {
     await reinitialiser();
-    lignesJournal.length = 0;
     const telephone = '+237699998877';
     const motDePasse = 'MotDePasseTemoin-unique';
     const latitude = 4.123456;
@@ -23,7 +21,10 @@ describe('T5 - conformite du journal', () => {
         anneeMoto: 2022, position: { lat: latitude, lon: longitude },
       },
     });
-    const journal = lignesJournal.join('\n');
+    // Journal lu par la route de test du kit (énoncé, § 6 : routes de l'API et tests/helpers).
+    const lecture = await api<{ lignes: string[] }>('GET', '/api/test/journal');
+    expect(lecture.statut).toBe(200);
+    const journal = lecture.donnees.lignes.join('\n');
     expect(journal).not.toContain(telephone);
     expect(journal).not.toContain(motDePasse);
     expect(journal).not.toContain(String(latitude));

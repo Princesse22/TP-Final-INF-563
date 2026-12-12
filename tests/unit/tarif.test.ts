@@ -1,8 +1,4 @@
-/**
- * EXEMPLE — test unitaire paramétré (niveau unitaire, séances 3 et 4).
- * Modèle du cours : données d'entrée (DE), système sous test g, résultat attendu (RA), oracle.
- * Ici l'oracle est l'égalité exacte : l'argent ne tolère aucun écart.
- */
+
 import { describe, expect, test } from 'vitest';
 import { tarif } from '@/domain/tarif';
 

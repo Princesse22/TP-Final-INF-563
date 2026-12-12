@@ -1,5 +1,5 @@
 
-//proprietes :
+
 //   1. de A a A, la distance vaut 0
 //   2. de A a B = de B a A (symetrie)
 //   3. passer par C n'est jamais plus court : d(A,B) <= d(A,C) + d(C,B)

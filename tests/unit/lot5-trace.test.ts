@@ -3,7 +3,7 @@ import { longueurTrace } from '@/domain/geo';
 
 const RAYON_TERRE = 6371000;
 
-// Fabrique une trace qui part de Douala et monte vers le nord.
+
 // Chaque nombre du tableau "segments" est la longueur d'un morceau, en metres.
 function traceVersLeNord(segments: number[]) {
   const trace = [{ lat: 4.0, lon: 9.7 }];

@@ -9,10 +9,14 @@ Le premier passage sur `src` avec ESLint 10.16.0 et typescript-eslint 8.75.0 sig
 
 | Fichier | Ligne | Alerte | Verdict |
 |---|---|---|---|
-| `src/domain/regles.ts` | 2 | `FRAIS_ANNULATION_ARRIVEE` déclaré mais inutilisé | Observation : défaut de qualité, aucune exigence de sécurité du CdC |
+| `src/domain/regles.ts` | 2 | `FRAIS_ANNULATION_ARRIVEE` déclaré mais inutilisé | Vrai problème : cette constante vaut 300 FCFA, les frais de la règle R4 (F6) que l'application n'applique jamais ; l'alerte pointe la cause d'ANO-A08 |
 | `src/domain/validation.ts` | 7 | échappement inutile du tiret dans `RE_NOM` | Faux positif / observation : l'expression reste valide |
 
 Sorties : `tests/securite/resultats/eslint-g03.txt` et `.json`.
+
+Dans le pipeline (lot 10), `src/` ne se modifie pas (énoncé, § 6) : la configuration
+`tests/securite/outils/eslint.config.mjs` ramène ces deux règles, pour ces deux fichiers seulement,
+au niveau avertissement. Les deux constats restent affichés ; toute autre erreur ESLint bloque.
 
 ## 2. Semgrep
 

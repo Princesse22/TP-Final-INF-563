@@ -17,4 +17,8 @@ export default defineConfig(
       'no-new-func': 'error',
     },
   },
+  // Constats triés au lot 8 (docs/lot8/etape3-analyses.md, § 1). src/ ne se modifie pas (énoncé, § 6) :
+  // ils restent affichés en avertissement, toute autre erreur bloque le pipeline (lot 10).
+  { files: ['**/src/domain/regles.ts'], rules: { '@typescript-eslint/no-unused-vars': 'warn' } },
+  { files: ['**/src/domain/validation.ts'], rules: { 'no-useless-escape': 'warn' } },
 );

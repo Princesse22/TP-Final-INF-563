@@ -7,12 +7,14 @@ explique la lenteur mesurée à l'étape 3 (ANO-ENF-PERF-02), comme le demande l
 enfin un point d'accès lent avec node --cpu-prof ou Chrome DevTools, et expliquez à partir du flame
 graph d'où vient la lenteur. »
 
-Fichiers — 1 script et 3 outils :
+Fichiers — 1 script et 4 outils :
 - `tests/perf/profil-statistiques.sh` — S6 : conditions, 5 appels chronométrés, arrêt du serveur,
   copie et résumé du profil ;
 - `tests/perf/outils/resumer-profil.mjs` — résumé d'un profil : périodes d'activité, répartition du
   temps, fonctions les plus coûteuses ;
 - `tests/perf/outils/fabrique-profil.mjs` — sa vérification : un processus au déroulé connu ;
+- `tests/perf/outils/figures-profil.mjs` — les trois figures du profil (§ 6, point 8), générées
+  à partir du profil ;
 - `tests/perf/outils/detailler-appels.mjs` — la durée de chaque partie des appels, relevée dans le
   profil (§ 3) ;
 - `tests/perf/resultats/` :
@@ -222,10 +224,18 @@ pile contient `DepotMongo.chauffeur` :
      `deserializeObject`), la reprise de `chauffeur` et des trous : l'attente de MongoDB.
    - Une lecture (0,14 ms) est plus brève qu'un intervalle d'échantillonnage (1,2 ms). Chaque
      échantillon tombe donc sur une lecture différente, et le motif ne se voit qu'en proportions.
-8. Captures à verser dans `docs/lot7/` (étape 0, § 10) :
-   - `etape5-bottom-up.png` : la vue du point 4, avec la sélection des 5 appels ;
-   - `etape5-appel.png` : la vue du point 6, avec la lecture des courses puis le début de la boucle ;
-   - `etape5-lectures.png` : la vue du point 7.
+8. Figures versées dans `docs/lot7/` (étape 0, § 10). Elles sont **générées** à partir du même
+   profil par `tests/perf/outils/figures-profil.mjs` (rendu par le Chromium de Playwright), et non
+   capturées dans DevTools ; chacune le dit dans son en-tête. Elles montrent les mêmes vues, avec le
+   même découpage du temps :
+   - `etape5-bottom-up.png` : la vue du point 4, sélection des 5 appels (26,0 à 34,5 s) et temps
+     propre de chaque fonction ; valeurs à quelques millisecondes de celles du § 2 (`writeBuffer`
+     780 ms, `deserializeObject` 425 ms, `sansId` 222 ms) ;
+   - `etape5-appel.png` : la vue du point 6, de 28,1 à 28,5 s, avec la lecture des courses
+     (`courses` → `sansId`) puis le début de la boucle ;
+   - `etape5-lectures.png` : la vue du point 7, 12 ms au milieu de la boucle du 3e appel.
+
+   Régénérer : `node tests/perf/outils/figures-profil.mjs tests/perf/resultats/profil-statistiques-g03.cpuprofile docs/lot7`.
 
 ## 7. Limites
 

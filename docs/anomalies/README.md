@@ -22,6 +22,7 @@ métier (Haute, Moyenne, Basse).
 | [ANO-A10](ANO-A10.md) | EF-PAI-05 | la commission de 15 % est tronquée au lieu d'être arrondie | Mineure / Moyenne | André |
 | [ANO-A11](ANO-A11.md) | EF-AUT-04 | le jeton d'authentification n'expire jamais | Critique / Haute | André |
 | [ANO-A12](ANO-A12.md) | EF-PAI-03 | deux paiements simultanés débitent deux fois la même course | Critique / Haute | André |
+| [ANO-P01](ANO-P01.md) | EF-TAR-01 | la distance d'un point à lui-même n'est pas toujours nulle | Mineure / Moyenne | Princesse |
 
 ## Défauts signalés à d'autres lots (rapport à rédiger par le lot concerné)
 
@@ -29,8 +30,11 @@ métier (Haute, Moyenne, Basse).
 |---|---|---|
 | Le journal applicatif écrit le téléphone complet et le mot de passe en clair à chaque connexion | ENF-CONF-01 | 8 (Kevin) |
 | Secret de signature des jetons écrit en dur (`'bendskin'`), variable `JWT_SECRET` ignorée | ENF-SEC-02 | 8 (Kevin) |
-| Distance facturée (ANO-A09) : à fusionner avec le rapport du lot 5 s'il existe | EF-PAI-01 | 5 (Princesse) |
 
 ## Répartition par sévérité (André)
 
 Critique : 5 (A04, A06, A07, A11, A12) · Majeure : 6 (A01, A02, A03, A05, A08, A09) · Mineure : 1 (A10).
+
+## Rapport ajouté par le lot 5
+
+Mineure : 1 (P01). Les essais de trace du lot 5 complètent le rapport ANO-A09 existant.

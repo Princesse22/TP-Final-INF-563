@@ -23,13 +23,13 @@ describe('EF-PAI-01 - distance facturee (traces de longueur connue)', () => {
   });
 
   // 2600,6 doit etre arrondi au plus proche, donc 2601 et pas 2600
-  test('ANO-TRACE-01 un segment de 2600,6 m donne 2601 m (arrondi au plus proche)', () => {
+  test('ANO-EF-PAI-01 un segment de 2600,6 m donne 2601 m (arrondi au plus proche)', () => {
     expect(longueurTrace(traceVersLeNord([2600.6]))).toBe(2601);
   });
 
   // 10 x 100,4 = 1004 m.
   // Si l'appli arrondissait chaque segment (100 m), elle trouverait 1000 m.
-  test('ANO-TRACE-02 dix segments de 100,4 m donnent 1004 m (pas d\'arrondi a chaque segment)', () => {
+  test('ANO-EF-PAI-01 dix segments de 100,4 m donnent 1004 m (pas d\'arrondi a chaque segment)', () => {
     const segments = [100.4, 100.4, 100.4, 100.4, 100.4, 100.4, 100.4, 100.4, 100.4, 100.4];
     expect(longueurTrace(traceVersLeNord(segments))).toBe(1004);
   });

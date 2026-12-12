@@ -52,7 +52,7 @@ describe('EF-TAR-01 - comparaison avec notre formule de haversine', () => {
     }
   });
 
-  test('ANO-GEO-02 courtes distances de 1 a 100 m a Douala : meme resultat que notre formule (2000 couples)', () => {
+  test('ANO-EF-TAR-01 courtes distances de 1 a 100 m a Douala : meme resultat que notre formule (2000 couples)', () => {
     const hasard = creerHasard(99);
     const couplesEnErreur: string[] = [];
     let plusGrandEcart = 0;

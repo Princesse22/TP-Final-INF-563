@@ -10,7 +10,7 @@
 | Résultat attendu | 525 → 79 (78,75 ; exemple du CdC) ; 550 → 83 ; 625 → 94 ; 750 → 113 (moitié exacte au supérieur). |
 | Résultat obtenu | 78, 82, 93, 112. |
 | Oracle et tolérance | Deltas des statistiques du back-office (EF-ADM-02) et valeur de la fonction (Tol = 0). |
-| Tests qui le démontrent | `tests/api/paiement-notation.api.test.ts` › `ANO-EF-PAI-05 P4a`, `P4c`<br>`tests/unit/regles.test.ts` › `ANO-EF-PAI-05` 525, 550, 625, 750 |
+| Tests qui le démontrent | `tests/api/paiement-notation.api.test.ts` › `ANO-EF-PAI-05 P4a`, `P4c`<br>`tests/unit/regles.test.ts` › `ANO-EF-PAI-05` 525, 550, 625, 750<br>`tests/unit/lot5-unites.test.ts` › `ANO-EF-PAI-05` |
 | Sévérité / priorité | **Mineure / Moyenne**. 1 FCFA par course mal réparti entre plateforme et chauffeur, répété sur chaque course à commission non entière ; l'invariant global Σ débits = Σ crédits + Σ commissions reste vrai. |
 | Technique qui l'a révélé | Valeurs limites de l'arrondi (parties décimales 0,75 et 0,5). |
 | Hypothèse de cause | `src/domain/regles.ts`, `commission` utilise un arrondi vers le bas. |

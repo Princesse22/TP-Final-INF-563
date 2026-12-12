@@ -55,6 +55,13 @@ Décision du 09/12 : Vitest tourne dans Docker, sous `node:22-alpine` (Node v22.
 l'image de base de l'application. Relevé : `vitest/3.2.7 linux-arm64 node-v22.23.5`. Les tests ne
 dépendent pas de Docker : ils tournent sous tout Node qu'accepte Vite 7.
 
+### Validation actuelle sur la branche principale
+
+Le blocage décrit ci-dessus concernait Node 22.6.0. La branche principale fixe maintenant Node
+22.13.0 dans `.nvmrc` et dans la CI. Avec cette version, `npm ci`, `npm run typecheck`,
+`npm run test:couverture:conforme`, `npm run build` et `npm run test:e2e:conforme` ont tous réussi
+le 12/12/2026. Pour utiliser localement la même version avec nvm : `nvm install && nvm use`.
+
 ## 3. `vitest.config.ts` repris d'André (A3)
 
 - Copié de `origin/andre/lots-3-4-9` (commit `9511a93` du 08/12) par `git show`, sans retouche : le

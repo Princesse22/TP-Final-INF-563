@@ -82,7 +82,7 @@ du § 8 :
 | Trivy | image officielle `aquasec/trivy` | dépendances, secrets et configuration du dépôt (`trivy fs`) ; image de l'application, paquets Alpine compris (`trivy image`) |
 | OWASP ZAP | image officielle `zaproxy/zap-stable` | analyse passive (`zap-baseline.py`), puis active (`zap-full-scan.py`) |
 | Application | image `bendskin-lot7-app:g03`, celle du lot 7 | serveur de production, en mémoire ou sur MongoDB |
-| Vitest | celui du dépôt, avec le Node 22 de la machine | T1 à T6 |
+| Vitest | celui du dépôt, avec Node 22.13.0 (version indiquée dans `.nvmrc`) | T1 à T6 |
 
 - Un `tests/securite/docker-compose.yml` propre au lot 8, projet `bendskin-lot8` : l'application,
   publiée sur 127.0.0.1 seulement, et les outils, lancés à la demande. Tout ce qu'il crée s'appelle

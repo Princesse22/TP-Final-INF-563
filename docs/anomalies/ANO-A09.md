@@ -10,7 +10,7 @@
 | Résultat attendu | 3 001 m (arrondi de 3 001,2) et 675 FCFA ; 2 601 m. |
 | Résultat obtenu | 3 000 m et 600 FCFA ; 2 600 m. |
 | Oracle et tolérance | Solution manufacturée : sur un méridien, la haversine vaut exactement R·Δφ (erreur des flottants < 10⁻⁶ m) ; égalité de `distanceM` et `montant` (Tol = 0). |
-| Tests qui le démontrent | `tests/api/paiement-notation.api.test.ts` › `ANO-EF-PAI-01 F2`, `F2b` |
+| Tests qui le démontrent | `tests/api/paiement-notation.api.test.ts` › `ANO-EF-PAI-01 F2`, `F2b`<br>`tests/unit/lot5-trace.test.ts` › `ANO-EF-PAI-01` |
 | Sévérité / priorité | **Majeure / Moyenne**. Sous-facturation d'une tranche (75 FCFA) dès que la troncature fait passer sous une marche ; perte pour le chauffeur et la plateforme. |
 | Technique qui l'a révélé | Solution manufacturée (traces de longueur connue), longueurs choisies pour isoler l'arrondi. |
 | Hypothèse de cause | `src/domain/geo.ts`, `longueurTrace` : `Math.floor` sur chaque segment avant l'addition. À rapprocher des tests du lot 5 (Princesse) : un seul rapport. |

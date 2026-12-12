@@ -5,9 +5,14 @@ Application de réservation et de paiement de moto-taxis à Douala, fournie pour
 > Cette application contient des défauts. Vous n'avez pas à la développer : votre travail est de la vérifier et de la valider, c'est-à-dire trouver où elle s'écarte du cahier des charges, le démontrer par des tests automatisés et le documenter.
 > La référence est le cahier des charges fourni avec le projet, pas le code.
 
-## Démarrer (sans base de données)
+## Prérequis
 
-Il suffit de Node.js 22.13 ou supérieur et npm. Docker n'est pas obligatoire.
+La version de référence est **Node.js 22.13.0**, indiquée dans `.nvmrc` et utilisée par la CI.
+Le projet accepte également les versions prévues par `package.json` (`^22.13.0`, `^24.0.0` ou
+`>=26.0.0`). Avec nvm, installez et activez la version du dépôt avec `nvm install && nvm use`.
+Docker n'est pas obligatoire pour démarrer l'application ou lancer les tests Vitest.
+
+## Démarrer (sans base de données)
 
 ```bash
 npm ci
@@ -76,13 +81,20 @@ tests/          un exemple de test par niveau : unit, api, e2e (Playwright), per
 
 | Commande | Rôle |
 |---|---|
-| `npm test` | tests unitaires et d'API (Vitest) |
-| `npm run test:couverture` | couverture (v8) |
-| `npm run test:mutation` | test de mutation (Stryker) sur `src/domain` |
-| `npm run test:e2e` | tests de bout en bout (Playwright ; application lancée) |
-| `k6 run tests/perf/estimation.k6.js` | test de charge (k6 installé séparément) |
 | `npm run typecheck` | vérification des types |
+| `npm run test:conforme` | tests Vitest conformes (commande locale recommandée) |
+| `npm run test:couverture:conforme` | mêmes tests conformes avec couverture ; commande CI |
+| `npm run test:ano` | démontre les anomalies connues ; certains tests échouent volontairement |
+| `npm test` | tous les tests Vitest, y compris les anomalies connues |
+| `npm run test:couverture` | couverture de tous les tests |
+| `npm run test:mutation` | test de mutation (Stryker) sur `src/domain` |
+| `npm run test:e2e:conforme` | tests de bout en bout conformes (Playwright) |
+| `npm run test:e2e:ano` | démonstrations E2E des anomalies connues |
+| `k6 run tests/perf/estimation.k6.js` | test de charge (k6 installé séparément) |
 
+Les tests `ANO-` documentent des défauts de l'application fournie : leur échec est attendu et ils
+sont isolés des commandes conformes dans la CI.
+Pour exécuter les tests E2E la première fois, installez Chromium avec `npx playwright install chromium`.
 `tests/helpers/api.ts` permet d'appeler l'API **sans serveur**, en processus, avec le dépôt en mémoire : c'est le moyen le plus rapide d'écrire des tests d'API.
 
 ## Correspondance avec les outils du cours

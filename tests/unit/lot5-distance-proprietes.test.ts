@@ -17,7 +17,7 @@ function tolerance(d: number) {
 
 describe('EF-TAR-01 - proprietes de la distance', () => {
 
-  test('ANO-GEO-01 la distance d\'un point a lui-meme vaut 0 (2000 points)', () => {
+  test('ANO-EF-TAR-01 la distance d\'un point a lui-meme vaut 0 (2000 points)', () => {
     const hasard = creerHasard(42);
     const pointsEnErreur: string[] = [];
 

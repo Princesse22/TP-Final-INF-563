@@ -44,5 +44,6 @@ cahier des charges (choix A7 de l'étape 0).
 
 ## 4. État de clôture
 
-Les étapes 0 à 5 et 7 sont documentées et leurs tests passent comme prévu. L'étape 6 reste
-incomplète tant que le scan ZAP actif prévu à l'étape 0 n'a pas été réalisé.
+Les étapes 0 à 7 sont documentées et leurs tests passent comme prévu. L'étape 6 est terminée le
+12/12/2026 : ZAP actif, sans jeton puis avec jetons, ne remonte aucune injection ni XSS ; ses
+alertes sont des observations (étape 6, § 3).

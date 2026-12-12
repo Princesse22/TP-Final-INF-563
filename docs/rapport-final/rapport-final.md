@@ -21,7 +21,7 @@ lots 3, 4 et 9 est dans `docs/rapport-final/contribution-andre.md`.
 | 5 | Princesse | Distance GPS, distance facturée, unités, pannes et concurrence du paiement | propriétés sur 2 000 points, test différentiel, solution manufacturée, analyse dimensionnelle, injection de fautes |
 | 6 | Kevin | 5 parcours de bout en bout, trois rôles | Playwright, page objects, saisies hostiles |
 | 7 | Kevin | ENF-PERF-01 à 03, EF-ADM-03 | k6 avec seuils, 10 001 courses payées dans MongoDB, endurance de 30 min, instantanés mémoire, profil CPU (flame graph) |
-| 8 | Kevin | Sécurité et loi n° 2024/017 | DFD et STRIDE, ESLint, Semgrep, npm audit, Trivy, ZAP (passif), tests T1 à T5, fuzzing (T6) |
+| 8 | Kevin | Sécurité et loi n° 2024/017 | DFD et STRIDE, ESLint, Semgrep, npm audit, Trivy, ZAP (passif et actif), tests T1 à T5, fuzzing (T6) |
 | 9 | André | Cycle de vie et paiement concurrent | TLA+ (2 sûretés, 1 vivacité), TLC sur 3 configurations, traces transformées en tests |
 | 10 | Kevin | Pipeline GitHub Actions | types, tests, couverture, mutation, analyses statiques et des dépendances, build, e2e ; job `ANO-` séparé et non bloquant |
 | 11 | tous | Rapports d'anomalie, matrice de traçabilité, ce rapport | annexes A et B |
@@ -98,8 +98,10 @@ dans 10 001 lectures successives.
 2. **Défauts masqués** : une correction peut en révéler d'autres (la règle R1 de F6 n'est vérifiable
    qu'après correction de R4) ; les tests `ANO-` sont à rejouer après chaque correction.
 3. **Dépendance au fuseau du serveur** : ANO-A05 est invisible sur une machine réglée sur Douala.
-4. **Sécurité dynamique incomplète** : le scan ZAP actif n'a pas été exécuté (lot 8, étape 6) ; seul
-   le scan passif l'a été (0 échec, 7 avertissements hors exigences).
+4. **Sécurité dynamique partielle** : ZAP passif et actif, sans jeton puis avec jetons (lot 8,
+   étape 6), ne remonte aucune injection ni XSS ; seuls des en-têtes de durcissement non exigés
+   manquent. ZAP ne rejoue pas de parcours complet : la XSS stockée (ANO-K01) et la clé de
+   signature (ANO-K04) ne sont établies que par les tests T1, T3 et E2E.
 5. **Conformité à la loi n° 2024/017** vérifiée seulement sur les journaux et le contrôle d'accès ;
    conservation, base légale et droits des personnes ne sont pas évalués.
 6. **Dépendances** : le dépôt a mis à jour `mongodb` et `postcss` (commit `309aa52`), ce qui rend le
@@ -120,8 +122,9 @@ dans 10 001 lectures successives.
 - **Pact** limité aux deux routes exigées et à la forme des réponses.
 - **Modèle TLA+ abstrait** : une course, deux demandes ; il prouve la règle de conception, pas le code.
 - **Stryker** sur les tests unitaires seulement (les tests d'API sont trop lents par mutant).
-- **Règle d'usage** : le test T5 lit le journal par `src/infra/journal`, et T3 rend un composant de
-  `src/app` : au-delà de ce que le § 6 de l'énoncé autorise (exports de `src/domain`, routes, helpers).
-  Choix assumé au lot 8 (A1), avec un risque de faux positif si ces modules changent.
+- **Règle d'usage** : T3 rend un composant de `src/app` (`Commentaires`), au-delà de ce que le § 6 de
+  l'énoncé autorise (exports de `src/domain`, routes, helpers). Choix assumé au lot 8 (A1), avec un
+  risque de faux positif si ce composant change. T5 lit désormais le journal par la route de test du
+  kit (12/12).
 - **Méthode** : une partie du journal de l'IA a été reconstituée après coup ; plusieurs erreurs de
   l'outil ont été repérées et corrigées (voir `docs/journal-ia.md`).

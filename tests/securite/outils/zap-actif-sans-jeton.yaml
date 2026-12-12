@@ -1,0 +1,74 @@
+# Lot 8, étape 6 : ZAP actif, sans jeton, sur notre seul conteneur bendskin-lot8-app
+# (image G03, production sans TEST_MODE, données en mémoire). Le robot ne trouve que les pages :
+# les routes de l'API sont données par le requestor, puis attaquées par le scan actif.
+# responseCode : code attendu, vérifié par le requestor (401 : route protégée refusée sans jeton).
+env:
+  contexts:
+  - name: bendskin
+    urls:
+    - http://app:3000
+    includePaths:
+    - http://app:3000.*
+  parameters:
+    failOnError: true
+    progressToStdout: true
+jobs:
+- type: passiveScan-config
+  parameters:
+    maxAlertsPerRule: 10
+- type: requestor
+  requests:
+  - url: http://app:3000/api/auth/connexion
+    method: POST
+    headers: ['Content-Type: application/json']
+    data: '{"telephone":"+237677000001","motDePasse":"motdepasse-demo"}'
+    responseCode: 200
+  - url: http://app:3000/api/auth/inscription
+    method: POST
+    headers: ['Content-Type: application/json']
+    data: '{"nom":"Passager Zap","telephone":"+237677123456","motDePasse":"motdepasse-zap-1"}'
+  - url: http://app:3000/api/chauffeurs
+    method: POST
+    headers: ['Content-Type: application/json']
+    data: '{"nom":"Chauffeur Zap","telephone":"+237699123456","motDePasse":"motdepasse-zap-2","permis":"LT7654321","plaque":"LT 321 ZP","dateNaissance":"1990-05-14","anneeMoto":2022,"position":{"lat":4.05,"lon":9.76}}'
+  - url: http://app:3000/api/estimations
+    method: POST
+    headers: ['Content-Type: application/json']
+    data: '{"depart":{"lat":4.0511,"lon":9.7679},"arrivee":{"lat":4.0612,"lon":9.7861},"attenteSec":0}'
+    responseCode: 200
+  - url: http://app:3000/api/chauffeurs/chf-1
+    responseCode: 200
+  - url: http://app:3000/api/courses/crs-demo-1
+    responseCode: 401
+  - url: http://app:3000/api/courses
+    method: POST
+    headers: ['Content-Type: application/json']
+    data: '{"depart":{"lat":4.0511,"lon":9.7679},"arrivee":{"lat":4.0612,"lon":9.7861}}'
+    responseCode: 401
+  - url: http://app:3000/api/admin/courses?q=Aicha&statut=PAYEE
+    responseCode: 401
+  - url: http://app:3000/api/admin/stats
+    responseCode: 401
+- type: spider
+  parameters:
+    context: bendskin
+    maxDuration: 1
+- type: passiveScan-wait
+  parameters:
+    maxDuration: 2
+- type: activeScan
+  parameters:
+    context: bendskin
+    maxRuleDurationInMins: 2
+    maxScanDurationInMins: 20
+    threadPerHost: 4
+- type: report
+  parameters:
+    template: traditional-html
+    reportDir: /zap/wrk/
+    reportFile: zap-g03-actif-sans-jeton.html
+- type: report
+  parameters:
+    template: traditional-json
+    reportDir: /zap/wrk/
+    reportFile: zap-g03-actif-sans-jeton.json

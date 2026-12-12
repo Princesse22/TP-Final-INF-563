@@ -57,7 +57,7 @@ Validation locale du 12/12/2026 avec Node 22.13.0, la version de `.nvmrc` et de 
 
 Semgrep et Trivy n'ont pas pu être relancés localement : le moteur Docker n'était pas démarré.
 Le workflow les exécute sur GitHub Actions. Le scan ZAP actif du lot 8 n'est pas exécuté par ce
-workflow et reste un contrôle distinct.
+workflow et reste un contrôle distinct (exécuté le 12/12/2026, lot 8, étape 6).
 
 ### Revérification après la remise de `src/` à l'identique (12/12/2026)
 

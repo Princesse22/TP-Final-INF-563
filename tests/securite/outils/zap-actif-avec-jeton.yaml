@@ -1,0 +1,72 @@
+# Lot 8, étape 6 : ZAP actif, avec jetons, sur notre seul conteneur bendskin-lot8-app
+# (image G03, production sans TEST_MODE, données en mémoire). Chaque route protégée porte
+# l'en-tête Authorization du rôle qui l'utilise ; le scan actif rejoue ces en-têtes.
+# JETON_ADMIN et JETON_PASSAGER (compte de démonstration pas-1) sont remplacés avant le lancement,
+# dans une copie hors dépôt : le requestor de ZAP 2.17.1 ne remplace pas ${...} dans les en-têtes.
+# responseCode : code attendu, vérifié par le requestor (un jeton absent donnerait 401).
+env:
+  contexts:
+  - name: bendskin
+    urls:
+    - http://app:3000
+    includePaths:
+    - http://app:3000.*
+  parameters:
+    failOnError: true
+    progressToStdout: true
+jobs:
+- type: passiveScan-config
+  parameters:
+    maxAlertsPerRule: 10
+- type: requestor
+  requests:
+  - url: http://app:3000/api/admin/courses?q=Aicha&statut=PAYEE
+    headers: ['Authorization: Bearer ${JETON_ADMIN}']
+    responseCode: 200
+  - url: http://app:3000/api/admin/stats
+    headers: ['Authorization: Bearer ${JETON_ADMIN}']
+    responseCode: 200
+  - url: http://app:3000/api/chauffeurs/chf-1
+    headers: ['Authorization: Bearer ${JETON_ADMIN}']
+    responseCode: 200
+  - url: http://app:3000/api/courses/crs-demo-1
+    headers: ['Authorization: Bearer ${JETON_PASSAGER}']
+    responseCode: 200
+  - url: http://app:3000/api/courses
+    method: POST
+    headers: ['Content-Type: application/json', 'Authorization: Bearer ${JETON_PASSAGER}']
+    data: '{"depart":{"lat":4.0511,"lon":9.7679},"arrivee":{"lat":4.0612,"lon":9.7861}}'
+  - url: http://app:3000/api/courses/crs-demo-1/noter
+    method: POST
+    headers: ['Content-Type: application/json', 'Authorization: Bearer ${JETON_PASSAGER}']
+    data: '{"note":5,"commentaire":"Conduite prudente"}'
+    responseCode: 409
+  - url: http://app:3000/api/courses/crs-demo-1/payer
+    method: POST
+    headers: ['Content-Type: application/json', 'Authorization: Bearer ${JETON_PASSAGER}']
+    data: '{"operateur":"MTN"}'
+    responseCode: 409
+  - url: http://app:3000/api/estimations
+    method: POST
+    headers: ['Content-Type: application/json', 'Authorization: Bearer ${JETON_PASSAGER}']
+    data: '{"depart":{"lat":4.0511,"lon":9.7679},"arrivee":{"lat":4.0612,"lon":9.7861},"attenteSec":0}'
+    responseCode: 200
+- type: passiveScan-wait
+  parameters:
+    maxDuration: 2
+- type: activeScan
+  parameters:
+    context: bendskin
+    maxRuleDurationInMins: 2
+    maxScanDurationInMins: 20
+    threadPerHost: 4
+- type: report
+  parameters:
+    template: traditional-html
+    reportDir: /zap/wrk/
+    reportFile: zap-g03-actif-avec-jeton.html
+- type: report
+  parameters:
+    template: traditional-json
+    reportDir: /zap/wrk/
+    reportFile: zap-g03-actif-avec-jeton.json

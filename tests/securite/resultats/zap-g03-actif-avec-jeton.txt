@@ -1,0 +1,79 @@
+ Container bendskin-lot8-zap-run-393abf7f61a9 Creating 
+ Container bendskin-lot8-zap-run-393abf7f61a9 Created 
+Found Java version 17.0.21.1
+Available memory: 3916 MB
+Using JVM args: -Xmx979m
+399 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
+523 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
+523 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
+523 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
+523 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
+Dec 12, 2026 11:17:45 AM java.util.prefs.FileSystemPreferences$1 run
+INFO: Created user preferences directory.
+Job passiveScan-config set maxAlertsPerRule = 10
+Job requestor set url = http://app:3000/api/admin/courses?q=Aicha&statut=PAYEE
+Job requestor set headers = [Authorization: Bearer <jeton>]
+Job requestor set responseCode = 200
+Job requestor set url = http://app:3000/api/admin/stats
+Job requestor set headers = [Authorization: Bearer <jeton>]
+Job requestor set responseCode = 200
+Job requestor set url = http://app:3000/api/chauffeurs/chf-1
+Job requestor set headers = [Authorization: Bearer <jeton>]
+Job requestor set responseCode = 200
+Job requestor set url = http://app:3000/api/courses/crs-demo-1
+Job requestor set headers = [Authorization: Bearer <jeton>]
+Job requestor set responseCode = 200
+Job requestor set url = http://app:3000/api/courses
+Job requestor set method = POST
+Job requestor set headers = [Content-Type: application/json, Authorization: Bearer <jeton>]
+Job requestor set data = {"depart":{"lat":4.0511,"lon":9.7679},"arrivee":{"lat":4.0612,"lon":9.7861}}
+Job requestor set url = http://app:3000/api/courses/crs-demo-1/noter
+Job requestor set method = POST
+Job requestor set headers = [Content-Type: application/json, Authorization: Bearer <jeton>]
+Job requestor set data = {"note":5,"commentaire":"Conduite prudente"}
+Job requestor set responseCode = 409
+Job requestor set url = http://app:3000/api/courses/crs-demo-1/payer
+Job requestor set method = POST
+Job requestor set headers = [Content-Type: application/json, Authorization: Bearer <jeton>]
+Job requestor set data = {"operateur":"MTN"}
+Job requestor set responseCode = 409
+Job requestor set url = http://app:3000/api/estimations
+Job requestor set method = POST
+Job requestor set headers = [Content-Type: application/json, Authorization: Bearer <jeton>]
+Job requestor set data = {"depart":{"lat":4.0511,"lon":9.7679},"arrivee":{"lat":4.0612,"lon":9.7861},"attenteSec":0}
+Job requestor set responseCode = 200
+Job passiveScan-wait set maxDuration = 2
+Job activeScan set context = bendskin
+Job activeScan set maxRuleDurationInMins = 2
+Job activeScan set maxScanDurationInMins = 20
+Job activeScan set threadPerHost = 4
+Job report set template = traditional-html
+Job report set reportDir = /zap/wrk/
+Job report set reportFile = zap-g03-actif-avec-jeton.html
+Job report set template = traditional-json
+Job report set reportDir = /zap/wrk/
+Job report set reportFile = zap-g03-actif-avec-jeton.json
+Job passiveScan-config started
+Job passiveScan-config finished, time taken: 00:00:00
+Job requestor started
+Job requestor requesting URL http://app:3000/api/admin/courses?q=Aicha&statut=PAYEE
+Job requestor requesting URL http://app:3000/api/admin/stats
+Job requestor requesting URL http://app:3000/api/chauffeurs/chf-1
+Job requestor requesting URL http://app:3000/api/courses/crs-demo-1
+Job requestor requesting URL http://app:3000/api/courses
+Job requestor requesting URL http://app:3000/api/courses/crs-demo-1/noter
+Job requestor requesting URL http://app:3000/api/courses/crs-demo-1/payer
+Job requestor requesting URL http://app:3000/api/estimations
+Job requestor finished, time taken: 00:00:00
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:03
+Job activeScan started
+Job activeScan finished, time taken: 00:01:07
+Job report started
+Job report generated report /zap/wrk/zap-g03-actif-avec-jeton.html
+Job report finished, time taken: 00:00:00
+Job report started
+Job report generated report /zap/wrk/zap-g03-actif-avec-jeton.json
+Job report finished, time taken: 00:00:00
+Automation plan succeeded!
+code: 0
